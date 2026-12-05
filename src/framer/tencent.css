@@ -328,3 +328,6 @@ html,body,#main{box-sizing:border-box;margin:0;padding:0}:root{-webkit-font-smoo
 html body { background: var(--token-e33c3ba9-31c2-46b2-a046-e687109c3532, rgb(242, 243, 246)); }
 /* Option B and Decision 01 blocks swapped places: swap their top padding too */
 .framer-W20xn .framer-roxa34{padding:0!important}.framer-W20xn .framer-1o44by5{padding:24px 0 0!important}
+
+/* Collaboration cards: equal height */
+.framer-W20xn .framer-14hqnh3{align-items:stretch!important}.framer-W20xn .framer-14hqnh3>.framer-mor56o,.framer-W20xn .framer-14hqnh3>.framer-wghnoj,.framer-W20xn .framer-14hqnh3>.framer-vq6ywv{align-self:stretch!important;height:auto!important}
