@@ -1,62 +1,93 @@
 ---
-// Film photography: title pinned on the left (same as the other listing pages), photos in two balanced columns.
+// Film photography as a film strip: every photo at the same height in one row that scrolls sideways,
+// numbered like frames on a roll. Click a frame to open it full screen.
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import photos from "../data/film.json";
 import { url } from "../data/home.js";
-
-// Put each photo in whichever column is shorter so both columns end near the same height.
-const cols = [[], []];
-const h = [0, 0];
-photos.forEach(([n, w, ht], i) => {
-  const c = h[0] <= h[1] ? 0 : 1;
-  cols[c].push({ n, w, h: ht, i });
-  h[c] += ht / w;
-});
+const num = (i) => String(i + 1).padStart(2, "0");
 ---
 <Base title="Film Photography · Alistar Qian Xiao">
   <Header current={url("/film")} />
   <main class="wrap">
-    <div class="inner fl-c">
-      <div class="fl">
-        <div class="fl-side">
-          <h1 class="fl-h">Film Photography</h1>
-        </div>
-        <div class="fl-grid">
-          {cols.map((col) => (
-            <div class="fl-col">
-              {col.map((p) => (
-                <figure class="fl-ph" style={`order:${p.i};aspect-ratio:${p.w} / ${p.h}`}>
-                  <img src={url(`/assets/film-page/${p.n}.jpg`)} alt="" width={p.w} height={p.h} loading={p.i < 4 ? "eager" : "lazy"} decoding="async" />
-                </figure>
-              ))}
-            </div>
-          ))}
+    <div class="inner fl">
+      <div class="fl-top">
+        <h1 class="fl-h">Film Photography</h1>
+        <div class="fl-nav">
+          <span class="fl-count">{photos.length} frames</span>
+          <button type="button" id="flPrev">Previous</button>
+          <button type="button" id="flNext">Next</button>
         </div>
       </div>
     </div>
   </main>
+  <div class="strip-wrap">
+    <div class="strip" id="strip" data-lenis-prevent tabindex="0" aria-label="Film photos, scroll sideways">
+      {photos.map(([n, w, h], i) => (
+        <figure class="fr">
+          <button type="button" class="fr-ph" data-i={i} style={`aspect-ratio:${w} / ${h}`} aria-label={`Open photo ${num(i)}`}>
+            <img src={url(`/assets/film-page/${n}.jpg`)} alt="" width={w} height={h} loading={i < 6 ? "eager" : "lazy"} decoding="async" />
+          </button>
+          <figcaption>{num(i)}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <div class="lb" id="lb" hidden>
+    <img id="lbImg" alt="" />
+    <div class="lb-f">
+      <span id="lbNum"></span>
+      <div class="lb-n">
+        <button type="button" id="lbPrev">Previous</button>
+        <button type="button" id="lbNext">Next</button>
+        <button type="button" id="lbClose">Close</button>
+      </div>
+    </div>
+  </div>
+
   <Footer />
+  <script is:inline define:vars={{ srcs: photos.map(([n]) => url(`/assets/film-page/${n}.jpg`)) }}>window.__FILMSRC = srcs;</script>
   <script>
     import "../scripts/page.js";
+    import "../scripts/film.js";
   </script>
 </Base>
 
 <style>
-  .fl-c { container-type: inline-size; }
-  .fl { padding-top: 120px; }
-  .fl-side { margin-bottom: 32px; }
-  .fl-h { font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; }
-  .fl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .fl-col { display: contents; }
-  .fl-ph { margin: 0; overflow: hidden; border-radius: 4px; background: #181716; }
-  .fl-ph img { width: 100%; height: 100%; object-fit: cover; }
-  @container (min-width: 700px) {
-    .fl { padding-top: 160px; display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 40px; align-items: start; }
-    .fl-side { position: sticky; top: 100px; margin: 0; }
-    .fl-h { font-size: 28px; line-height: 0.95; }
-    .fl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-    .fl-col { display: grid; gap: 24px; align-content: start; min-width: 0; }
+  .fl { padding-top: 160px; }
+  .fl-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px 40px; margin-bottom: 28px; }
+  .fl-h { font-size: 28px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.95; }
+  .fl-nav { display: flex; align-items: baseline; gap: 20px; font-size: 15px; }
+  .fl-count { color: var(--grey); }
+  .fl-nav button { color: var(--white-50); transition: color 0.2s; }
+  .fl-nav button:hover { color: var(--white); }
+
+  .strip-wrap { padding-left: var(--gutter); }
+  .strip {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter);
+    padding-right: var(--gutter); padding-bottom: 14px; outline: none;
+    scrollbar-width: thin; scrollbar-color: #3a3734 transparent;
+  }
+  .fr { flex: none; margin: 0; height: min(62vh, 600px); display: flex; flex-direction: column; gap: 8px; scroll-snap-align: start; }
+  .fr-ph { flex: none; height: calc(100% - 26px); overflow: hidden; border-radius: 4px; background: #181716; cursor: zoom-in; }
+  .fr-ph img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; }
+  .fr-ph:hover img { opacity: 0.85; }
+  .fr figcaption { font-size: 13px; color: var(--grey); }
+
+  .lb { position: fixed; inset: 0; z-index: 50; background: rgba(10, 9, 9, 0.96); display: grid; grid-template-rows: 1fr auto; padding: 24px 24px 20px; }
+  .lb[hidden] { display: none; }
+  .lb img { width: 100%; height: calc(100vh - 110px); object-fit: contain; }
+  .lb-f { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; font-size: 15px; color: var(--grey); }
+  .lb-n { display: flex; gap: 20px; }
+  .lb-n button { color: var(--white-50); }
+  .lb-n button:hover { color: var(--white); }
+
+  @media (max-width: 809.98px) {
+    .fl { padding-top: 120px; }
+    .fl-h { font-size: 34px; }
+    .fl-nav button { display: none; }
+    .fr { height: min(58vh, 80vw); }
   }
 </style>
