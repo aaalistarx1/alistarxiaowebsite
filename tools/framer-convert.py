@@ -74,6 +74,8 @@ def convert(slug):
         elif h == ".":
             a["href"] = "__BASE__/"
     body = fix_urls(str(main.decode_contents()))
+    # Switzer comes from the site's own font files; drop Framer's copies hosted on its CDN
+    css = re.sub(r"@font-face\s*\{[^}]*third-party-assets/fontshare[^}]*\}", "", css)
     css = fix_urls(css)
     root_cls = main.get("class")
     open(f"{SITE}/src/framer/{slug}.html", "w", encoding="utf-8").write(body)
