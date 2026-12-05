@@ -32,7 +32,9 @@ def convert(slug):
     # Keep an emptied header container so pages where the header sat in the flow keep its space.
     for h in main.find_all("header"):
         cont = h.find_parent(lambda t: t.name == "div" and any(c.endswith("-container") for c in t.get("class", [])))
-        if cont: cont.clear()
+        if cont:
+            cont.clear()
+            cont["style"] = (cont.get("style", "") + ";pointer-events:none").lstrip(";")
     for h in main.find_all("footer"):
         cont = h.find_parent(lambda t: t.name == "div" and any(c.endswith("-container") for c in t.get("class", [])))
         if cont: cont.decompose()
@@ -66,6 +68,11 @@ def convert(slug):
             for sib in f.parent.find_all(["img", "picture"], recursive=False):
                 sib.decompose()
     # links between pages
+    # Framer's "nested links" are spans with an href that its runtime makes clickable; make them real links
+    for el in main.find_all(lambda t: t.name != "a" and t.has_attr("href")):
+        el.name = "a"
+        for k in ("role", "tabindex", "data-nested-link"):
+            if el.has_attr(k): del el[k]
     for a in main.find_all("a", href=True):
         h = a["href"]
         if h.startswith("./"):
