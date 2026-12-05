@@ -29,12 +29,15 @@ const { title = "Alistar Qian Xiao Design", description = "Alistar Qian Xiao, pr
     --white-50: rgba(255, 255, 255, 0.5);
     --grey: #919191;
     --font: "Switzer", sans-serif;
-    --gutter: 72px;
+    --gutter: 128px;
     --body-size: 13px;
     --h6-size: 28px;
   }
   @media (max-width: 1199.98px) {
-    :root { --gutter: 20px; --body-size: 14px; --h6-size: 20px; }
+    :root { --gutter: 48px; --body-size: 14px; --h6-size: 20px; }
+  }
+  @media (max-width: 809.98px) {
+    :root { --gutter: 24px; }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -74,7 +77,7 @@ const { title = "Alistar Qian Xiao Design", description = "Alistar Qian Xiao, pr
   .pill:hover, a:hover > .pill { background: var(--white); color: var(--bg); }
 
   .wrap { padding-inline: var(--gutter); }
-  .inner { max-width: 1800px; margin-inline: auto; }
+  .inner { max-width: 1600px; margin-inline: auto; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

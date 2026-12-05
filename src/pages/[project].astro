@@ -25,8 +25,8 @@ const { project } = Astro.params;
 const B = import.meta.env.BASE_URL.replace(/\/$/, "");
 // Pages moved to the newer case-study layout render from src/data/cases.js; the rest use the converted Framer markup.
 const cs = cases[project];
-const body = cs ? "" : htmls[`../framer/${project}.html`].replaceAll("__BASE__", B);
-const css = cs ? "" : csss[`../framer/${project}.css`].replaceAll("__BASE__", B);
+const body = cs ? "" : htmls[`../framer/${project}.html`].replaceAll("__BASE__", B).replaceAll("padding:0 72px", "padding:0 var(--gutter)");
+const css = cs ? "" : csss[`../framer/${project}.css`].replaceAll("__BASE__", B).replaceAll("padding:0 72px", "padding:0 var(--gutter)");
 const title = cs ? cs.title : meta[project] || project;
 const spb = cs && cs.sections.length > 1 ? JSON.stringify({ ids: cs.sections.map((s) => s.id).join(","), names: cs.sections.map((s) => s.label).join(","), gap: 22 }) : undefined;
 ---
