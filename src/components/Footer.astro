@@ -1,0 +1,36 @@
+---
+import { contact, url } from "../data/home.js";
+---
+  <footer class="ft wrap">
+    <div class="inner">
+      <div class="ft-top">
+        <div class="ft-soc">
+          <a class="t-micro lk" href={`mailto:${contact.email}`}>Alistar_Xiao@berkeley.edu</a>
+          <a class="t-micro lk" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="t-micro lk" href={url("/resume")} target="_blank">Resume</a>
+        </div>
+        <h2 class="t-h6 ft-h">Like what<br />you see?</h2>
+      </div>
+      <div class="ft-bot">
+        <p class="t-micro">2026 ® alistar xiao</p>
+        <a class="ft-cta t-micro" href={`mailto:${contact.email}`}>Let's connect</a>
+      </div>
+    </div>
+  </footer>
+
+<style>
+  /* ---------- Footer ---------- */
+  .ft { padding-top: 178px; }
+  .ft-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .ft-soc { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; }
+  .ft-h { grid-column: 9 / span 4; text-align: right; }
+  .ft-bot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 24px 0 32px; }
+  .ft-cta { display: inline-block; background: var(--white); color: var(--bg); border-radius: 50px; padding: 10px 16px; transition: opacity 0.2s; }
+  .ft-cta:hover { opacity: 0.8; }
+  @media (max-width: 1199.98px) {
+    .ft { padding-top: 50px; }
+    .ft-soc { grid-column: span 6; }
+    .ft-h { grid-column: 1 / -1; text-align: left; }
+    .ft-bot { flex-direction: row-reverse; padding: 24px 0; }
+  }
+</style>

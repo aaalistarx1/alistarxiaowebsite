@@ -1,27 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 import { nav, film, work, garden, skills, contact, url } from "../data/home.js";
 const tabs = ["All", ...work.filters];
 ---
 <Base>
-  <!-- Header: fixed, slides down after the intro -->
-  <header class="hdr wrap" id="hdr">
-    <div class="inner hdr-row">
-      <div class="hdr-in">
-        <div class="hdr-l"><a class="t-body lk" href={url("/#hero")}>Alistar Xiao</a></div>
-        <nav class="hdr-c" aria-label="Main">
-          {nav.desktop.map((l) => (
-            <a class="t-body lk" href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{l.label}</a>
-          ))}
-        </nav>
-        <div class="hdr-r t-body">®2026</div>
-        <nav class="hdr-m" aria-label="Main">
-          <a class="hdr-icon" href={url("/")} aria-label="Home"><img src={url("/assets/icon.png")} alt="" width="24" height="22" /></a>
-          {nav.compact.map((l) => <a class="t-body lk" href={l.href}>{l.label}</a>)}
-        </nav>
-      </div>
-    </div>
-  </header>
+  <Header intro />
 
   <main>
     <!-- Hero -->
@@ -134,23 +119,7 @@ const tabs = ["All", ...work.filters];
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="ft wrap">
-    <div class="inner">
-      <div class="ft-top">
-        <div class="ft-soc">
-          <a class="t-micro lk" href={`mailto:${contact.email}`}>Alistar_Xiao@berkeley.edu</a>
-          <a class="t-micro lk" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-          <a class="t-micro lk" href={url("/resume")} target="_blank">Resume</a>
-        </div>
-        <h2 class="t-h6 ft-h">Like what<br />you see?</h2>
-      </div>
-      <div class="ft-bot">
-        <p class="t-micro">2026 ® alistar xiao</p>
-        <a class="ft-cta t-micro" href={`mailto:${contact.email}`}>Let's connect</a>
-      </div>
-    </div>
-  </footer>
+  <Footer />
 
   <script is:inline define:vars={{ film }}>window.__FILM = film;</script>
   <script>
@@ -160,26 +129,6 @@ const tabs = ["All", ...work.filters];
 
 <style>
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* ---------- Header ---------- */
-  .hdr { position: fixed; top: 0; left: 0; right: 0; height: 80px; z-index: 10; display: flex; align-items: center; pointer-events: none; }
-  .hdr-row { width: 100%; height: 40px; position: relative; }
-  .hdr-in {
-    position: absolute; inset: 0; display: flex; align-items: center; pointer-events: auto;
-    opacity: 0; transform: translateY(-30px);
-    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .hdr.in .hdr-in { opacity: 1; transform: none; }
-  .hdr-l { flex: 1 1 0; display: flex; }
-  .hdr-c { flex: 2 1 0; display: flex; justify-content: center; gap: 24px; }
-  .hdr-r { flex: 1 1 0; display: flex; justify-content: flex-end; color: var(--white); }
-  .hdr-m { display: none; flex: 2 1 0; justify-content: center; align-items: center; gap: 20px; }
-  .hdr-icon img { width: 24px; height: 22px; object-fit: contain; }
-  @media (max-width: 1199.98px) {
-    .hdr { height: 60px; }
-    .hdr-l, .hdr-c, .hdr-r { display: none; }
-    .hdr-m { display: flex; }
-  }
 
   /* ---------- Hero ---------- */
   .hero { position: relative; height: 100vh; height: 100svh; padding-top: 48px; display: flex; }
@@ -240,7 +189,7 @@ const tabs = ["All", ...work.filters];
   /* ---------- Sections ---------- */
   .sec-work { padding-top: 120px; }
   .sec-garden { padding-top: 170px; }
-  .sec-about { padding-top: 210px; }
+  .sec-about { padding-top: 210px; padding-bottom: 10px; }
   @media (max-width: 809.98px) {
     .sec-garden { padding-top: 120px; }
     .sec-about { padding-top: 0; }
@@ -331,18 +280,4 @@ const tabs = ["All", ...work.filters];
     .ab-photo { width: 100%; padding-top: 0; }
   }
 
-  /* ---------- Footer ---------- */
-  .ft { padding-top: 188px; }
-  .ft-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
-  .ft-soc { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; }
-  .ft-h { grid-column: 9 / span 4; text-align: right; }
-  .ft-bot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 24px 0 2px; }
-  .ft-cta { display: inline-block; background: var(--white); color: var(--bg); border-radius: 50px; padding: 10px 16px; transition: opacity 0.2s; }
-  .ft-cta:hover { opacity: 0.8; }
-  @media (max-width: 1199.98px) {
-    .ft { padding-top: 50px; }
-    .ft-soc { grid-column: span 6; }
-    .ft-h { grid-column: 1 / -1; text-align: left; }
-    .ft-bot { flex-direction: row-reverse; padding: 24px 0; }
-  }
 </style>

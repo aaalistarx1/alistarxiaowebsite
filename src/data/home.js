@@ -58,3 +58,10 @@ export const contact = {
   email: "alistar_xiao@berkeley.edu",
   linkedin: "https://www.linkedin.com/in/alistar-xiao-99697522b",
 };
+
+// Product Design page (/product-design), in Framer's order.
+const byTitle = (t) => work.items.find((i) => i.title === t);
+export const productDesign = {
+  title: "Product Design",
+  items: ["Tencent Video", "AR Sephora Shopping", "Story Bricks", "Homi", "Moomoo", "PocketPal"].map(byTitle),
+};
