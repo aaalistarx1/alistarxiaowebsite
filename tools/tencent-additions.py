@@ -17,7 +17,7 @@ def blurvid(src,bg,cap):
 assert 'tx-blur' not in str(s), 'already applied'
 # Oversized images
 add_class(wrapper('vIxoEBhg'),'tx-half')
-for k in ['2RrsY7','yEUFz8']: add_class(wrapper(k),'tx-two3')
+for k in ['2RrsY7']: add_class(wrapper(k),'tx-two3')
 # Decision 02: a screenshot on each option card
 for title,img in [('All in two rows','cat-tworow.jpg'),('Five visible','cat-swipe.jpg'),('All eight in one row','cat-onerow.jpg')]:
     card=rt(title)
