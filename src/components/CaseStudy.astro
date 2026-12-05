@@ -83,7 +83,7 @@ const ytSrc = (id, start) => `https://www.youtube.com/embed/${id}?rel=0&modestbr
   .cs-title { height: 540px; display: flex; align-items: flex-end; padding-bottom: 60px; box-sizing: border-box; }
   .cs-title h1 { font-size: 90px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; max-width: 960px; }
   .cs-info { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 50px; }
-  .cs-intro { grid-column: 1 / span 6; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.2; color: var(--white); }
+  .cs-intro { grid-column: 1 / span 6; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.2; color: var(--white); max-width: 80%; }
   .cs-meta { grid-column: 7 / span 4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 50px; row-gap: 21px; margin: 0; align-content: start; }
   .cs-meta dt, .cs-meta dd { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.2; }
   .cs-meta dt { color: var(--white-50); }
@@ -98,14 +98,14 @@ const ytSrc = (id, start) => `https://www.youtube.com/embed/${id}?rel=0&modestbr
   .cs-label h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
   .cs-label p { margin-top: 12px; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; text-transform: uppercase; color: var(--white-50); }
   .cs-body { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-  .cs-p { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; color: var(--white-50); max-width: 760px; }
+  .cs-p { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; color: var(--white-50); max-width: 608px; }
   .cs-p + .cs-p { margin-top: -8px; }
-  .cs-lead { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: var(--white); max-width: 760px; }
+  .cs-lead { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: var(--white); max-width: 608px; }
   .cs-h { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--white); margin-top: 8px; }
   .cs-h + .cs-p, .cs-h + .cs-list { margin-top: -8px; }
   .cs-lab { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; text-transform: uppercase; color: var(--white-50); }
   .cs-lab + .cs-list { margin-top: -12px; }
-  .cs-list { margin: 0; padding-left: 1.2em; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.6; color: var(--white-50); }
+  .cs-list { margin: 0; padding-left: 1.2em; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.6; color: var(--white-50); max-width: 608px; }
   .cs-fig { margin: 0; }
   .cs-fig img, .cs-fig video { display: block; width: 100%; height: auto; border-radius: 4px; background: #181716; }
   .cs-fig.half { max-width: calc(50% - 12px); }
@@ -136,6 +136,7 @@ const ytSrc = (id, start) => `https://www.youtube.com/embed/${id}?rel=0&modestbr
     .cs-label p { font-size: 14px; }
   }
   @media (max-width: 809.98px) {
+    .cs-intro { max-width: none; }
     .cs-title h1 { font-size: clamp(48px, 15vw, 90px); }
     .cs-meta { margin-top: 24px; }
     .cs-hero { margin-top: 60px; }

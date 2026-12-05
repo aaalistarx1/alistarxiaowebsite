@@ -42,6 +42,8 @@ const spb = cs && cs.sections.length > 1 ? JSON.stringify({ ids: cs.sections.map
 </Base>
 
 <style is:global>
+  /* Body text runs at 80% of its column on wider screens */
+  @media (min-width: 810px) { .fr-page .tx80 { max-width: 80% !important; } }
   .spb {
     position: fixed; left: 50%; bottom: 24px; z-index: 9; display: flex; flex-direction: column; gap: 12px;
     padding: 13px 30px 15px; max-width: calc(100vw - 32px); border-radius: 999px; background: rgba(28, 28, 28, 0.94);

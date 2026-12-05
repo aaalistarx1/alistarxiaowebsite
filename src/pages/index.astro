@@ -253,7 +253,7 @@ const tabs = ["All", ...work.filters];
   .ab-left { flex: 6 1 0; min-width: 0; padding-top: 60px; display: flex; flex-direction: column; gap: 80px; }
   .ab-text { display: flex; flex-direction: column; gap: 32px; }
   .ab-h { font-size: 32px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; }
-  .ab-p { font-size: 14px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; color: var(--white-50); }
+  .ab-p { font-size: 14px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; color: var(--white-50); max-width: 80%; }
   .ab-resume { font-style: italic; font-weight: 600; }
   .ab-info { display: flex; flex-direction: column; gap: 20px; padding-right: 60px; }
   .ab-skills { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; text-transform: uppercase; color: var(--white); }
@@ -274,6 +274,7 @@ const tabs = ["All", ...work.filters];
     .sec-garden, .sec-about { padding-inline: 72px; }
   }
   @media (max-width: 809.98px) {
+    .ab-p { max-width: none; }
     .about { flex-direction: column; }
     .ab-left { width: 100%; gap: 60px; }
     .sk-grid { grid-template-columns: minmax(50px, 1fr); }
