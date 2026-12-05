@@ -65,3 +65,17 @@ export const productDesign = {
   title: "Product Design",
   items: ["Tencent Video", "AR Sephora Shopping", "Story Bricks", "Homi", "Moomoo", "PocketPal"].map(byTitle),
 };
+
+// Playground page (/playground), in Framer's order.
+export const playground = {
+  title: "Playground",
+  line: "Playground is a collection of the side projects that make me curious, excited, and sometimes a little chaotic in the best way",
+  items: [
+    { title: "Poetree", role: "Human-plant interaction", ratio: "4 / 3", href: url("/poetree"), img: url("/assets/work/poetree-play.webp") },
+    { title: "Listen to Nature", role: "Audio visualization", ratio: "6 / 5", href: url("/listen-to-nature"), img: url("/assets/work/listen-to-nature.webp") },
+    { title: "AR Simon Says", role: "AR game in Unity", ratio: "6 / 5", href: url("/ar-simonsays"), img: url("/assets/work/ar-simon-says.webp") },
+    { title: "Instagram AR Effects", role: "AR effects", org: "170k+ users", ratio: "4 / 3", href: url("/ar-effects"), img: url("/assets/work/ar-effects.gif") },
+    { title: "Milk Plastic", role: "Bio-material pet toy", ratio: "4 / 3", href: url("/milk-plastic"), img: url("/assets/work/milk-plastic.webp") },
+    { title: "Echoverse", role: "VR rhythm game", ratio: "6 / 5", href: url("/echoverse"), img: url("/assets/work/echoverse.webp") },
+  ],
+};

@@ -1,35 +1,5 @@
 ---
-import Base from "../layouts/Base.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import ProjectGrid from "../components/ProjectGrid.astro";
+import Listing from "../layouts/Listing.astro";
 import { productDesign, url } from "../data/home.js";
 ---
-<Base title="Product Design · Alistar Qian Xiao">
-  <Header current={url("/product-design")} />
-  <main class="wrap">
-    <div class="inner pd">
-      <section class="pd-hero">
-        <h1 class="pd-h">{productDesign.title}</h1>
-      </section>
-      <ProjectGrid items={productDesign.items} />
-    </div>
-  </main>
-  <Footer />
-  <script>
-    import "../scripts/page.js";
-  </script>
-</Base>
-
-<style>
-  .pd { display: flex; flex-direction: column; gap: 10px; }
-  .pd-hero { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
-  .pd-h { font-size: 60px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; text-align: center; }
-  @media (max-width: 1199.98px) {
-    .pd-hero { min-height: 40vh; }
-    .pd-h { font-size: 50px; }
-  }
-  @media (max-width: 809.98px) {
-    .pd-hero { min-height: 50vh; }
-  }
-</style>
+<Listing title={productDesign.title} items={productDesign.items} current={url("/product-design")} minH={["60vh", "40vh", "50vh"]} />
