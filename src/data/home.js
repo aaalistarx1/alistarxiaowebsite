@@ -32,8 +32,7 @@ export const work = {
     { title: "Homi", role: "AI product design", org: "Cal Hacks 12.0", category: "Product", ratio: "4 / 3", href: url("/homi"), img: url("/assets/work/homi.jpg") },
     { title: "Tencent Video", role: "Experience design intern", category: "Product", ratio: "4 / 3", href: url("/tencent"), img: url("/assets/work/tencent.jpg") },
     { title: "Moomoo", role: "Financial product design intern", category: "Product", ratio: "4 / 3", href: url("/moomoo"), img: url("/assets/work/moomoo.gif") },
-    // Still served from Framer: the GIF was too large to pull through the tools. Swap in a local copy when you have it.
-    { title: "AR Sephora Shopping", role: "AR glasses experience", category: "XR", ratio: "6 / 5", href: url("/ar-sephora"), img: "https://framerusercontent.com/images/eC5W5idqiWYQEArkXpp9zbu1hrQ.gif" },
+    { title: "AR Sephora Shopping", role: "AR glasses experience", category: "XR", ratio: "6 / 5", href: url("/ar-sephora"), img: url("/assets/work/ar-sephora.gif") },
     { title: "Story Bricks", role: "XR product design", org: "Stanford XR 2026", category: "XR", ratio: "6 / 5", href: url("/story-bricks"), img: url("/assets/work/story-bricks.jpg") },
     { title: "Poetree", role: "Human-plant interaction", category: "Physical", ratio: "6 / 5", href: url("/poetree"), img: url("/assets/work/poetree.jpg") },
     { title: "PocketPal", role: "Kids' finance", category: "Product", ratio: "6 / 5", href: url("/pocketpal"), img: url("/assets/work/pocketpal.gif") },
