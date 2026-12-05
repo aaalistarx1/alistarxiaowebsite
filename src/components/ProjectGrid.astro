@@ -1,8 +1,8 @@
 ---
 // Two staggered columns of project cards (WorkGrid "Top" layout with no heading or filters).
-const { items } = Astro.props;
+const { items, compact = false } = Astro.props;
 ---
-<div class="pg-wrap">
+<div class:list={["pg-wrap", { compact }]}>
   <div class="pg">
     {[0, 1].map((c) => (
       <div class="pg-col">
@@ -38,5 +38,8 @@ const { items } = Astro.props;
   @container (min-width: 760px) {
     .pg { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
     .pg-col { display: grid; gap: 56px; min-width: 0; align-content: start; }
+    .compact .pg { column-gap: 24px; }
+    .compact .pg-col { gap: 44px; }
+    .compact .pg-cap { margin-top: 12px; font-size: 15px; }
   }
 </style>

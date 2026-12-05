@@ -1,21 +1,23 @@
 ---
-// Inner listing page: centered title (+ optional line) above a two-column project grid.
-// minH = hero min-heights per breakpoint [desktop, tablet, phone], from Framer.
+// Inner listing page, same layout as "Selected work" on the homepage:
+// title and line pinned in a left column, project grid on the right. Stacks on narrow screens.
 import Base from "./Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ProjectGrid from "../components/ProjectGrid.astro";
-const { title, line, items, current, minH = ["60vh", "40vh", "50vh"] } = Astro.props;
+const { title, line, items, current } = Astro.props;
 ---
 <Base title={`${title} · Alistar Qian Xiao`}>
   <Header current={current} />
   <main class="wrap">
-    <div class="inner ls">
-      <section class="ls-hero" style={`--mh-d:${minH[0]};--mh-t:${minH[1]};--mh-p:${minH[2]}`}>
-        <h1 class="ls-h">{title}</h1>
-        {line && <p class="ls-p">{line}</p>}
-      </section>
-      <ProjectGrid items={items} />
+    <div class="inner ls-c">
+      <div class="ls">
+        <div class="ls-side">
+          <h1 class="ls-h">{title}</h1>
+          {line && <p class="ls-p">{line}</p>}
+        </div>
+        <ProjectGrid items={items} compact />
+      </div>
     </div>
   </main>
   <Footer />
@@ -25,17 +27,14 @@ const { title, line, items, current, minH = ["60vh", "40vh", "50vh"] } = Astro.p
 </Base>
 
 <style>
-  .ls { display: flex; flex-direction: column; gap: 10px; }
-  .ls-hero { min-height: var(--mh-d); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; overflow: hidden; }
-  .ls-h { font-size: 60px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; text-align: center; }
-  .ls-p { width: 60%; font-size: 24px; font-weight: 400; letter-spacing: -0.03em; line-height: 1; text-align: center; color: var(--white-50); }
-  @media (max-width: 1199.98px) {
-    .ls-hero { min-height: var(--mh-t); }
-    .ls-h { font-size: 50px; }
-    .ls-p { font-size: 20px; }
-  }
-  @media (max-width: 809.98px) {
-    .ls-hero { min-height: var(--mh-p); }
-    .ls-p { width: 100%; }
+  .ls-c { container-type: inline-size; }
+  .ls { padding-top: 120px; }
+  .ls-side { margin-bottom: 32px; }
+  .ls-h { font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; }
+  .ls-p { margin-top: 14px; font-size: 15px; line-height: 1.45; color: var(--grey); max-width: 340px; }
+  @container (min-width: 700px) {
+    .ls { padding-top: 160px; display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 40px; align-items: start; }
+    .ls-side { position: sticky; top: 100px; margin: 0; }
+    .ls-h { font-size: 28px; line-height: 0.95; white-space: nowrap; }
   }
 </style>

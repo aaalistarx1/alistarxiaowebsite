@@ -2,4 +2,4 @@
 import Listing from "../layouts/Listing.astro";
 import { productDesign, url } from "../data/home.js";
 ---
-<Listing title={productDesign.title} items={productDesign.items} current={url("/product-design")} minH={["60vh", "40vh", "50vh"]} />
+<Listing title={productDesign.title} line={productDesign.line} items={productDesign.items} current={url("/product-design")} />

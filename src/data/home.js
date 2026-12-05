@@ -63,6 +63,7 @@ export const contact = {
 const byTitle = (t) => work.items.find((i) => i.title === t);
 export const productDesign = {
   title: "Product Design",
+  line: "Apps and experiences I designed at internships, hackathons and school.",
   items: ["Tencent Video", "AR Sephora Shopping", "Story Bricks", "Homi", "Moomoo", "PocketPal"].map(byTitle),
 };
 
