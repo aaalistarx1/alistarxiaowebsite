@@ -1,0 +1,348 @@
+---
+import Base from "../layouts/Base.astro";
+import { nav, film, work, garden, skills, contact } from "../data/home.js";
+const tabs = ["All", ...work.filters];
+---
+<Base>
+  <!-- Header: fixed, slides down after the intro -->
+  <header class="hdr wrap" id="hdr">
+    <div class="inner hdr-row">
+      <div class="hdr-in">
+        <div class="hdr-l"><a class="t-body lk" href="/#hero">Alistar Xiao</a></div>
+        <nav class="hdr-c" aria-label="Main">
+          {nav.desktop.map((l) => (
+            <a class="t-body lk" href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{l.label}</a>
+          ))}
+        </nav>
+        <div class="hdr-r t-body">®2026</div>
+        <nav class="hdr-m" aria-label="Main">
+          <a class="hdr-icon" href="/" aria-label="Home"><img src="/assets/icon.png" alt="" width="24" height="22" /></a>
+          {nav.compact.map((l) => <a class="t-body lk" href={l.href}>{l.label}</a>)}
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero" data-step="0">
+      <div class="glow-photos" id="glowPhotos" aria-hidden="true"></div>
+      <div class="hero-main wrap">
+        <div class="inner hero-inner">
+          <p class="tagline">I build what I design</p>
+          <h1 class="sr">Alistar Xiao</h1>
+          <div class="logo-d" aria-hidden="true">
+            <img class="logo-d-img" src="/assets/logo-2x.png" alt="" width="2580" height="454" />
+            <div class="mask-d"></div>
+          </div>
+          <div class="logo-m" aria-hidden="true">
+            <div class="logo-m-g">
+              <img src="/assets/logo-alistar.png" alt="" width="180" height="54" />
+              <img src="/assets/logo-xiao.png" alt="" width="128" height="55" />
+              <div class="mask-m"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="glow-light" aria-hidden="true"><div class="light" id="glowLight"></div></div>
+    </section>
+
+    <!-- Selected work -->
+    <section class="sec sec-work wrap">
+      <div class="inner">
+        <div class="wg" id="workGrid">
+          <div class="wg-side">
+            <h2 class="wg-h">{work.heading}</h2>
+            <div class="wg-tabs" role="tablist" aria-label="Filter work">
+              {tabs.map((t, i) => (
+                <span class="wg-tab-w">
+                  {i > 0 && <span class="wg-sl" aria-hidden="true">/</span>}
+                  <button class="wg-tab" role="tab" aria-selected={i === 0 ? "true" : "false"} data-f={t}>{t}</button>
+                </span>
+              ))}
+            </div>
+            <a class="pill wg-cta" href={work.cta.href}>{work.cta.label}</a>
+          </div>
+          <div class="wg-grid">
+            {[0, 1].map((c) => (
+              <div class="wg-col">
+                {work.items.map((it, i) => i % 2 === c && (
+                  <a class="card" href={it.href} data-cat={it.category} data-i={i} style={`order:${i}`}>
+                    <div class="card-m" style={`aspect-ratio:${it.ratio}`}>
+                      <img src={it.img} alt={`${it.title} cover`} loading="lazy" decoding="async" />
+                    </div>
+                    <div class="cap">
+                      <span class="cap-t">{it.title}</span>
+                      <span class="cap-s">/</span><span class="cap-r">{it.role}</span>
+                      {it.org && <><span class="cap-s">/</span><span class="cap-r">{it.org}</span></>}
+                    </div>
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Project Garden -->
+    <section class="sec sec-garden wrap">
+      <div class="inner">
+        <a class="gc" href={garden.url} target="_blank" rel="noopener">
+          <div class="gc-l">
+            <div>
+              <h2 class="gc-t">{garden.title}</h2>
+              <p class="gc-p">{garden.line}</p>
+            </div>
+            <span class="pill">{garden.cta}</span>
+          </div>
+          <div class="gc-box"><canvas id="gardenCanvas" aria-hidden="true"></canvas></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="sec sec-about wrap" id="about">
+      <div class="inner about">
+        <div class="ab-label"><h2>About</h2></div>
+        <div class="ab-left">
+          <div class="ab-text">
+            <h3 class="ab-h reveal">Hi, I’m Alistar (Qian)</h3>
+            <div class="ab-p reveal">
+              <p>Qian (芊) means a flourishing plant, and the color green, in Chinese.</p>
+              <p>I’m a Master of Design student in Emerging Technology at UC Berkeley, with a background in computer science and design.</p>
+              <p>I’m a nonlinear thinker, drawn to the fluid language of nature. Away from work I snowboard. It’s counterintuitive, which is why I love it.<br /><br />More about my work is in my <a class="lk ab-resume" href="/resume" target="_blank">Resume</a></p>
+              <p>Also: tempura-rily a dreamer, soon a chef.</p>
+            </div>
+          </div>
+          <div class="ab-info">
+            <p class="ab-skills">Skills</p>
+            <div class="sk-grid">
+              {skills.map((g) => (
+                <div class="sk">
+                  <p class="t-body sk-g">{g.group}</p>
+                  <p class="t-body sk-l">{g.items.map((s, i) => <>{i > 0 && <br />}{s}</>)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="ab-photo">
+          <img src="/assets/about.jpg" alt="Alistar, polaroid portrait" width="843" height="1024" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="ft wrap">
+    <div class="inner">
+      <div class="ft-top">
+        <div class="ft-soc">
+          <a class="t-micro lk" href={`mailto:${contact.email}`}>Alistar_Xiao@berkeley.edu</a>
+          <a class="t-micro lk" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a class="t-micro lk" href="/resume" target="_blank">Resume</a>
+        </div>
+        <h2 class="t-h6 ft-h">Like what<br />you see?</h2>
+      </div>
+      <div class="ft-bot">
+        <p class="t-micro">2026 ® alistar xiao</p>
+        <a class="ft-cta t-micro" href={`mailto:${contact.email}`}>Let's connect</a>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ film }}>window.__FILM = film;</script>
+  <script>
+    import "../scripts/main.js";
+  </script>
+</Base>
+
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- Header ---------- */
+  .hdr { position: fixed; top: 0; left: 0; right: 0; height: 80px; z-index: 10; display: flex; align-items: center; pointer-events: none; }
+  .hdr-row { width: 100%; height: 40px; position: relative; }
+  .hdr-in {
+    position: absolute; inset: 0; display: flex; align-items: center; pointer-events: auto;
+    opacity: 0; transform: translateY(-30px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hdr.in .hdr-in { opacity: 1; transform: none; }
+  .hdr-l { flex: 1 1 0; display: flex; }
+  .hdr-c { flex: 2 1 0; display: flex; justify-content: center; gap: 24px; }
+  .hdr-r { flex: 1 1 0; display: flex; justify-content: flex-end; color: var(--white); }
+  .hdr-m { display: none; flex: 2 1 0; justify-content: center; align-items: center; gap: 20px; }
+  .hdr-icon img { width: 24px; height: 22px; object-fit: contain; }
+  @media (max-width: 1199.98px) {
+    .hdr { height: 60px; }
+    .hdr-l, .hdr-c, .hdr-r { display: none; }
+    .hdr-m { display: flex; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; height: 100vh; height: 100svh; padding-top: 48px; display: flex; }
+  .glow-photos, .glow-light { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .glow-photos { z-index: 0; }
+  .glow-light { z-index: 10; }
+  .light { position: absolute; left: 0; top: 0; width: 0; height: 0; mix-blend-mode: screen; opacity: 0; transition: opacity 0.9s; }
+  .hero-main { position: absolute; inset: 0; z-index: 1; display: flex; overflow: hidden; }
+  .hero-inner { flex: 1; height: 100%; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 19px; overflow: hidden; }
+  .tagline {
+    position: absolute; left: 50%; bottom: 71px; width: 100%; max-width: 490px; transform: translateX(-50%);
+    font-size: 16px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; text-align: center; color: var(--white);
+    opacity: 0; z-index: 1;
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero.end .tagline { opacity: 1; bottom: 91px; }
+
+  /* desktop logo + mask */
+  .logo-d { position: relative; width: 75%; max-width: 926px; overflow: hidden; }
+  .logo-d-img { width: 100%; height: auto; transform: scale(0.7); transition: transform 1s cubic-bezier(0.84, 0, 0.24, 1); }
+  .mask-d {
+    position: absolute; z-index: 1; background: var(--bg); opacity: 0.9;
+    left: 15%; top: 15%; width: 70%; height: 70%;
+    transition: left 1.4s cubic-bezier(0.22, 1, 0.36, 1), top 1.4s cubic-bezier(0.22, 1, 0.36, 1), width 1.4s cubic-bezier(0.22, 1, 0.36, 1), height 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero[data-step="2"] .mask-d { left: 57%; width: 28%; }
+  .hero[data-step="3"] .mask-d { left: calc(80% + 450px); top: 0; width: 20%; height: 100%; }
+  .hero[data-step="3"] .logo-d-img { transform: scale(1); transition-delay: 0.4s; }
+
+  /* tablet/phone stacked logo + mask */
+  .logo-m { display: none; }
+  .logo-m-g {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 0;
+    transform: scale(0.6); transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), gap 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s;
+  }
+  .logo-m-g img:nth-child(1) { width: 180px; height: 54px; object-fit: contain; }
+  .logo-m-g img:nth-child(2) { width: 128px; height: 55px; object-fit: contain; }
+  .mask-m {
+    position: absolute; z-index: 1; top: 0; right: 0; width: 100%; height: 100%; background: var(--bg); opacity: 0.9;
+    transition: right 1.4s cubic-bezier(0.22, 1, 0.36, 1), width 1.4s cubic-bezier(0.22, 1, 0.36, 1), height 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero[data-step="2"] .mask-m { width: 40%; height: 105.2%; }
+  .hero[data-step="3"] .mask-m, .hero[data-step="4"] .mask-m { right: -400px; width: 20%; height: 105%; }
+  .hero[data-step="3"] .logo-m-g { opacity: 0.8; }
+  .hero[data-step="4"] .logo-m-g { transform: scale(1); gap: 12px; }
+
+  @media (max-width: 1199.98px) {
+    .hero { padding-top: 80px; }
+    .logo-d { display: none; }
+    .logo-m { display: block; }
+    .tagline { bottom: 44px; font-size: 13px; }
+    .hero.end .tagline { bottom: 74px; }
+  }
+  @media (max-width: 809.98px) {
+    .hero { height: 82vh; height: 82svh; }
+  }
+
+  /* ---------- Sections ---------- */
+  .sec-work { padding-top: 120px; }
+  .sec-garden { padding-top: 170px; }
+  .sec-about { padding-top: 210px; }
+  @media (max-width: 809.98px) {
+    .sec-garden { padding-top: 120px; }
+    .sec-about { padding-top: 0; }
+  }
+
+  /* ---------- Work grid ---------- */
+  .wg-wrap, .inner:has(> .wg) { container-type: inline-size; }
+  .wg { padding-top: 40px; }
+  .wg-side { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 20px 40px; margin-bottom: 32px; }
+  .wg-h { font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; }
+  .wg-tabs { display: flex; align-items: baseline; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; font-size: 17px; letter-spacing: -0.01em; scrollbar-width: none; }
+  .wg-tabs::-webkit-scrollbar { display: none; }
+  .wg-tab-w { display: inline-flex; align-items: baseline; flex: none; }
+  .wg-sl { color: rgba(255, 255, 255, 0.15); padding: 0 10px; }
+  .wg-tab { text-align: left; color: rgba(255, 255, 255, 0.3); transition: color 0.25s; line-height: 1.3; }
+  .wg-tab:hover { color: var(--white-50); }
+  .wg-tab[aria-selected="true"] { color: var(--white); }
+  .wg-cta { display: none; }
+  .wg-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
+  .wg-col { display: contents; }
+  .card { display: block; }
+  .card.hide { display: none; }
+  .card-m { overflow: hidden; background: #181716; border-radius: 4px; transform: translateZ(0); }
+  .card-m img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .card:hover .card-m img { transform: scale(1.03); }
+  .cap { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px; margin-top: 14px; font-size: 16px; line-height: 1.4; font-weight: 400; }
+  .cap-t { color: var(--white); }
+  .cap-s { color: rgba(255, 255, 255, 0.15); }
+  .cap-r { color: var(--grey); }
+
+  @container (min-width: 700px) {
+    .wg { padding-top: 60px; display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 40px; align-items: start; }
+    .wg-side { position: sticky; top: 100px; display: block; margin: 0; }
+    .wg-h { font-size: 28px; line-height: 0.95; white-space: nowrap; margin: 0 0 28px; }
+    .wg-tabs { display: grid; gap: 6px; font-size: 18px; overflow: visible; }
+    .wg-sl { display: none; }
+    .wg-cta { display: inline-block; margin-top: 40px; }
+    .wg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 0; }
+    .wg-col { display: grid; gap: 44px; min-width: 0; align-content: start; }
+    .cap { margin-top: 12px; font-size: 15px; }
+  }
+
+  /* ---------- Garden card ---------- */
+  .inner:has(> .gc) { container-type: inline-size; }
+  .gc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; color: var(--white); }
+  .gc-l { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-width: 0; }
+  .gc-l .pill { align-self: flex-start; }
+  .gc-t { font-size: 28px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.95; }
+  .gc-p { margin-top: 14px; font-size: 15px; line-height: 1.45; color: var(--grey); max-width: 340px; }
+  .gc-box { position: relative; background: #fff; border-radius: 4px; overflow: hidden; height: 200px; }
+  .gc-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  @container (min-width: 760px) {
+    .gc { grid-template-columns: 190px minmax(0, 1fr); gap: 40px; }
+    .gc-box { height: 280px; }
+  }
+
+  /* ---------- About ---------- */
+  .about { display: flex; gap: 40px; align-items: flex-start; }
+  .ab-label { width: 190px; flex: none; padding-top: 60px; }
+  .ab-label h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.95; }
+  .ab-left { flex: 6 1 0; min-width: 0; padding-top: 60px; display: flex; flex-direction: column; gap: 80px; }
+  .ab-text { display: flex; flex-direction: column; gap: 32px; }
+  .ab-h { font-size: 32px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; }
+  .ab-p { font-size: 14px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; color: var(--white-50); }
+  .ab-resume { font-style: italic; font-weight: 600; }
+  .ab-info { display: flex; flex-direction: column; gap: 20px; padding-right: 60px; }
+  .ab-skills { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; text-transform: uppercase; color: var(--white); }
+  .sk-grid { display: grid; grid-template-columns: repeat(2, minmax(50px, 1fr)); gap: 44px 32px; }
+  .sk { display: flex; flex-direction: column; gap: 12px; }
+  .sk-g { color: var(--white-50); }
+  .sk-l { color: var(--white); }
+  .ab-photo { flex: 6 1 0; min-width: 0; padding-top: 60px; overflow: clip; }
+  .ab-photo img { width: 100%; height: auto; }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  .reveal.on { opacity: 1; transform: none; }
+  @media (max-width: 1199.98px) {
+    .ab-label { display: none; }
+    .ab-p { font-size: 12px; }
+  }
+  /* Framer keeps the desktop page margin on these two sections at tablet width */
+  @media (min-width: 810px) and (max-width: 1199.98px) {
+    .sec-garden, .sec-about { padding-inline: 72px; }
+  }
+  @media (max-width: 809.98px) {
+    .about { flex-direction: column; }
+    .ab-left { width: 100%; gap: 60px; }
+    .sk-grid { grid-template-columns: minmax(50px, 1fr); }
+    .ab-photo { width: 100%; padding-top: 0; }
+  }
+
+  /* ---------- Footer ---------- */
+  .ft { padding-top: 188px; }
+  .ft-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .ft-soc { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; }
+  .ft-h { grid-column: 9 / span 4; text-align: right; }
+  .ft-bot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 24px 0 2px; }
+  .ft-cta { display: inline-block; background: var(--white); color: var(--bg); border-radius: 50px; padding: 10px 16px; transition: opacity 0.2s; }
+  .ft-cta:hover { opacity: 0.8; }
+  @media (max-width: 1199.98px) {
+    .ft { padding-top: 50px; }
+    .ft-soc { grid-column: span 6; }
+    .ft-h { grid-column: 1 / -1; text-align: left; }
+    .ft-bot { flex-direction: row-reverse; padding: 24px 0; }
+  }
+</style>
