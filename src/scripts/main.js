@@ -11,11 +11,13 @@ if (!reduce) {
   const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
   const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
-  document.querySelectorAll('a[href^="/#"], a[href^="#"]').forEach((a) => {
+  const strip = (p) => p.replace(/\/$/, "");
+  const home = strip(import.meta.env.BASE_URL);
+  document.querySelectorAll('a[href*="#"]').forEach((a) => {
     a.addEventListener("click", (e) => {
-      const id = a.getAttribute("href").split("#")[1];
+      const [path, id] = a.getAttribute("href").split("#");
       const el = document.getElementById(id);
-      if (!el || location.pathname !== "/") return;
+      if (!el || (path && strip(path) !== home) || strip(location.pathname) !== home) return;
       e.preventDefault();
       lenis.scrollTo(id === "hero" ? 0 : el);
     });

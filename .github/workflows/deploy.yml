@@ -16,6 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v3
+        env:
+          BASE_PATH: /alistarxiaowebsite
   deploy:
     needs: build
     runs-on: ubuntu-latest

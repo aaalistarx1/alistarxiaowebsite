@@ -1,4 +1,7 @@
 ---
+const B = import.meta.env.BASE_URL.replace(/\/$/, "");
+const fonts = [["400","normal","switzer-400"],["500","normal","switzer-500"],["600","normal","switzer-600"],["600","italic","switzer-600-italic"]]
+  .map(([w, st, f]) => `@font-face{font-family:"Switzer";src:url("${B}/fonts/${f}.woff2") format("woff2");font-weight:${w};font-style:${st};font-display:swap}`).join("");
 const { title = "Alistar Qian Xiao Design", description = "Alistar Qian Xiao, product and interaction designer." } = Astro.props;
 ---
 <!doctype html>
@@ -8,9 +11,10 @@ const { title = "Alistar Qian Xiao Design", description = "Alistar Qian Xiao, pr
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/assets/icon.png" />
-    <link rel="preload" href="/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${B}/assets/icon.png`} />
+    <link rel="preload" href={`${B}/fonts/switzer-500.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${B}/fonts/switzer-400.woff2`} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fonts}></style>
   </head>
   <body>
     <slot />
@@ -18,10 +22,6 @@ const { title = "Alistar Qian Xiao Design", description = "Alistar Qian Xiao, pr
 </html>
 
 <style is:global>
-  @font-face { font-family: "Switzer"; src: url("/fonts/switzer-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Switzer"; src: url("/fonts/switzer-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Switzer"; src: url("/fonts/switzer-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Switzer"; src: url("/fonts/switzer-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
 
   :root {
     --bg: #0f0e0e;

@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { nav, film, work, garden, skills, contact } from "../data/home.js";
+import { nav, film, work, garden, skills, contact, url } from "../data/home.js";
 const tabs = ["All", ...work.filters];
 ---
 <Base>
@@ -8,7 +8,7 @@ const tabs = ["All", ...work.filters];
   <header class="hdr wrap" id="hdr">
     <div class="inner hdr-row">
       <div class="hdr-in">
-        <div class="hdr-l"><a class="t-body lk" href="/#hero">Alistar Xiao</a></div>
+        <div class="hdr-l"><a class="t-body lk" href={url("/#hero")}>Alistar Xiao</a></div>
         <nav class="hdr-c" aria-label="Main">
           {nav.desktop.map((l) => (
             <a class="t-body lk" href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{l.label}</a>
@@ -16,7 +16,7 @@ const tabs = ["All", ...work.filters];
         </nav>
         <div class="hdr-r t-body">®2026</div>
         <nav class="hdr-m" aria-label="Main">
-          <a class="hdr-icon" href="/" aria-label="Home"><img src="/assets/icon.png" alt="" width="24" height="22" /></a>
+          <a class="hdr-icon" href={url("/")} aria-label="Home"><img src={url("/assets/icon.png")} alt="" width="24" height="22" /></a>
           {nav.compact.map((l) => <a class="t-body lk" href={l.href}>{l.label}</a>)}
         </nav>
       </div>
@@ -32,13 +32,13 @@ const tabs = ["All", ...work.filters];
           <p class="tagline">I build what I design</p>
           <h1 class="sr">Alistar Xiao</h1>
           <div class="logo-d" aria-hidden="true">
-            <img class="logo-d-img" src="/assets/logo-2x.png" alt="" width="2580" height="454" />
+            <img class="logo-d-img" src={url("/assets/logo-2x.png")} alt="" width="2580" height="454" />
             <div class="mask-d"></div>
           </div>
           <div class="logo-m" aria-hidden="true">
             <div class="logo-m-g">
-              <img src="/assets/logo-alistar.png" alt="" width="180" height="54" />
-              <img src="/assets/logo-xiao.png" alt="" width="128" height="55" />
+              <img src={url("/assets/logo-alistar.png")} alt="" width="180" height="54" />
+              <img src={url("/assets/logo-xiao.png")} alt="" width="128" height="55" />
               <div class="mask-m"></div>
             </div>
           </div>
@@ -111,7 +111,7 @@ const tabs = ["All", ...work.filters];
             <div class="ab-p reveal">
               <p>Qian (芊) means a flourishing plant, and the color green, in Chinese.</p>
               <p>I’m a Master of Design student in Emerging Technology at UC Berkeley, with a background in computer science and design.</p>
-              <p>I’m a nonlinear thinker, drawn to the fluid language of nature. Away from work I snowboard. It’s counterintuitive, which is why I love it.<br /><br />More about my work is in my <a class="lk ab-resume" href="/resume" target="_blank">Resume</a></p>
+              <p>I’m a nonlinear thinker, drawn to the fluid language of nature. Away from work I snowboard. It’s counterintuitive, which is why I love it.<br /><br />More about my work is in my <a class="lk ab-resume" href={url("/resume")} target="_blank">Resume</a></p>
               <p>Also: tempura-rily a dreamer, soon a chef.</p>
             </div>
           </div>
@@ -128,7 +128,7 @@ const tabs = ["All", ...work.filters];
           </div>
         </div>
         <div class="ab-photo">
-          <img src="/assets/about.jpg" alt="Alistar, polaroid portrait" width="843" height="1024" loading="lazy" />
+          <img src={url("/assets/about.jpg")} alt="Alistar, polaroid portrait" width="843" height="1024" loading="lazy" />
         </div>
       </div>
     </section>
@@ -141,7 +141,7 @@ const tabs = ["All", ...work.filters];
         <div class="ft-soc">
           <a class="t-micro lk" href={`mailto:${contact.email}`}>Alistar_Xiao@berkeley.edu</a>
           <a class="t-micro lk" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-          <a class="t-micro lk" href="/resume" target="_blank">Resume</a>
+          <a class="t-micro lk" href={url("/resume")} target="_blank">Resume</a>
         </div>
         <h2 class="t-h6 ft-h">Like what<br />you see?</h2>
       </div>
