@@ -17,7 +17,7 @@ def blurvid(src,bg,cap):
 assert 'tx-blur' not in str(s), 'already applied'
 # Oversized images
 add_class(wrapper('vIxoEBhg'),'tx-half')
-for k in ['2RrsY7','nRKmfu','yEUFz8']: add_class(wrapper(k),'tx-two3')
+for k in ['2RrsY7','yEUFz8']: add_class(wrapper(k),'tx-two3')
 # Decision 02: a screenshot on each option card
 for title,img in [('All in two rows','cat-tworow.jpg'),('Five visible','cat-swipe.jpg'),('All eight in one row','cat-onerow.jpg')]:
     card=rt(title)
@@ -34,10 +34,8 @@ for key,bg in [('tuIFci','blur-tuIFciBTGUNtj0BJnYOFpS5Tp8I.jpg'),('jQEHaw','blur
 rt('The TV home').insert_after(frag(
     '<div class="tx-pair">'+fig('tv-before.jpg','Before · top navigation',960,1300)+fig('tv-after.jpg','After · left rail',960,1300)+'</div>'
     + blurvid(A+'tv-preview.mp4','blur-tv-preview.jpg','Preview card: focus scales it to 110%, the trailer plays after 3 seconds')))
-# WeTV: AI subtitle progress and the ticket-stub reservation
+# WeTV: AI subtitle progress
 rt('On WeTV').insert_after(frag(
     '<div class="tx-grid2">'+''.join(fig(f'ai-{i}.jpg',c,810,374) for i,c in enumerate(['1 · Pick a language','2 · Toast: generating','3 · Progress in the list','4 · Subtitles ready']))+'</div>'
-    + '<figure class="tx-fig"><div class="tx-res"><img class="tx-ticket" src="'+A+'ticket.png" alt="" width="1170" height="174" loading="lazy"/>'
-    + '<img src="'+A+'reserve-1.jpg" alt="" width="411" height="1250" loading="lazy"/><img src="'+A+'reserve-2.jpg" alt="" width="411" height="1250" loading="lazy"/></div>'
-    + '<figcaption class="tx-cap">Release time and Reserve sit on one ticket stub</figcaption></figure>'))
+))
 open(p,'w').write(str(s)); print('ok')
