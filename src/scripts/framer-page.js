@@ -17,7 +17,7 @@ const vio = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target;
   if (e.isIntersecting) { v.muted = true; v.play().catch(() => {}); } else v.pause();
 }), { threshold: 0.2 });
-document.querySelectorAll(".fr-page video").forEach((v) => vio.observe(v));
+document.querySelectorAll(".fr-page video, .cs video").forEach((v) => vio.observe(v));
 
 // Floating section tabs with one progress line (port of the Framer SectionProgressBar component).
 const SECTIONS = {
@@ -28,7 +28,8 @@ const SECTIONS = {
   pocketpal: { ids: "context,problem,research,concept,pocketpal,pocketmentor,final", names: "Context,Problem,Research,Concept,PocketPal,PocketMentor,Final design", gap: 22 },
 };
 const slug = location.pathname.replace(/\/$/, "").split("/").pop();
-const cfg = SECTIONS[slug];
+const own = document.querySelector("[data-spb]");
+const cfg = own ? JSON.parse(own.dataset.spb) : SECTIONS[slug];
 if (cfg) {
   const ids = cfg.ids.split(","), names = cfg.names.split(",");
   const nav = document.createElement("nav");

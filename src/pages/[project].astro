@@ -5,6 +5,8 @@ import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { url } from "../data/home.js";
+import CaseStudy from "../components/CaseStudy.astro";
+import { cases } from "../data/cases.js";
 
 const htmls = import.meta.glob("../framer/*.html", { query: "?raw", import: "default", eager: true });
 const csss = import.meta.glob("../framer/*.css", { query: "?raw", import: "default", eager: true });
@@ -16,18 +18,22 @@ const meta = {
 };
 export function getStaticPaths() {
   const files = import.meta.glob("../framer/*.html");
-  return Object.keys(files).map((f) => ({ params: { project: f.split("/").pop().replace(".html", "") } }));
+  const slugs = new Set([...Object.keys(files).map((f) => f.split("/").pop().replace(".html", "")), ...Object.keys(cases)]);
+  return [...slugs].map((project) => ({ params: { project } }));
 }
 const { project } = Astro.params;
 const B = import.meta.env.BASE_URL.replace(/\/$/, "");
-const body = htmls[`../framer/${project}.html`].replaceAll("__BASE__", B);
-const css = csss[`../framer/${project}.css`].replaceAll("__BASE__", B);
-const title = meta[project] || project;
+// Pages moved to the newer case-study layout render from src/data/cases.js; the rest use the converted Framer markup.
+const cs = cases[project];
+const body = cs ? "" : htmls[`../framer/${project}.html`].replaceAll("__BASE__", B);
+const css = cs ? "" : csss[`../framer/${project}.css`].replaceAll("__BASE__", B);
+const title = cs ? cs.title : meta[project] || project;
+const spb = cs && cs.sections.length > 1 ? JSON.stringify({ ids: cs.sections.map((s) => s.id).join(","), names: cs.sections.map((s) => s.label).join(","), gap: 22 }) : undefined;
 ---
 <Base title={`${title} · Alistar Qian Xiao`}>
-  <Fragment set:html={`<style>${css}</style>`} />
+  {css && <Fragment set:html={`<style>${css}</style>`} />}
   <Header current={url(`/${project}`)} />
-  <div id="main" class="fr-page" set:html={body} />
+  {cs ? <main id="main" class="fr-page cs-page" data-spb={spb}><CaseStudy data={cs} /></main> : <div id="main" class="fr-page" set:html={body} />}
   <Footer />
   <script>
     import "../scripts/page.js";

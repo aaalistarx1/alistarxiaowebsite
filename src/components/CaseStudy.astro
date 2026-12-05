@@ -1,0 +1,149 @@
+---
+// Case study page body in the newer layout (measured from the Tencent page):
+// 1200px content column, 540px title block, intro + facts on a 12-column grid, a rounded hero,
+// then sections with a 200px label column and a 952px content column.
+import sizes from "../data/framer-sizes.json";
+import { url } from "../data/home.js";
+const { data } = Astro.props;
+const src = (f) => url(f.endsWith(".mp4") ? `/framer/assets/${f}` : `/framer/images/${f}`);
+const dim = (f) => sizes[f] || [1600, 1000];
+const num = (i) => String(i + 1).padStart(2, "0");
+const ytSrc = (id, start) => `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3${start ? `&start=${start}` : ""}`;
+---
+<article class="cs">
+  <header class="cs-top">
+    <div class="cs-title"><h1>{data.title}</h1></div>
+    <div class="cs-info">
+      <p class="cs-intro">{data.intro}</p>
+      <dl class="cs-meta">
+        {data.meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+    {data.link && <a class="pill cs-link" href={data.link.href} target="_blank" rel="noopener">{data.link.label}</a>}
+  </header>
+
+  <div class="cs-hero">
+    {data.hero.img && <img src={src(data.hero.img)} alt={`${data.title} cover`} width={dim(data.hero.img)[0]} height={dim(data.hero.img)[1]} />}
+    {data.hero.video && <video src={src(data.hero.video)} muted loop playsinline preload="metadata"></video>}
+    {data.hero.yt && <div class="cs-yt"><iframe src={ytSrc(data.hero.yt)} title={`${data.title} video`} loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>}
+  </div>
+
+  {data.sections.map((s, i) => (
+    <section class="cs-sec" id={s.id}>
+      <div class="cs-label"><h2>{s.label}</h2><p>{num(i)}</p></div>
+      <div class="cs-body">
+        {s.blocks.map((b) => (
+          b.p ? <p class="cs-p">{b.p}</p> :
+          b.lead ? <p class="cs-lead">{b.lead}</p> :
+          b.h ? <h3 class="cs-h">{b.h}</h3> :
+          b.label ? <p class="cs-lab">{b.label}</p> :
+          b.list ? <ul class="cs-list">{b.list.map((li) => <li>{li}</li>)}</ul> :
+          b.img ? (
+            <figure class:list={["cs-fig", { half: b.w === "half" }]}>
+              <img src={src(b.img)} alt="" width={dim(b.img)[0]} height={dim(b.img)[1]} loading="lazy" decoding="async" />
+              {b.cap && <figcaption>{b.cap}</figcaption>}
+            </figure>
+          ) :
+          b.imgs ? (
+            <div class="cs-grid" style={`--cols:${b.cols || 2}`}>
+              {b.imgs.map((f, k) => (
+                <figure class="cs-fig">
+                  <img src={src(f)} alt="" width={dim(f)[0]} height={dim(f)[1]} loading="lazy" decoding="async" />
+                  {b.caps && b.caps[k] && <figcaption>{b.caps[k]}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          ) :
+          b.video ? <figure class="cs-fig"><video src={src(b.video)} muted loop playsinline preload="metadata"></video></figure> :
+          b.yt ? <div class="cs-yt"><iframe src={ytSrc(b.yt, b.start)} title="Video" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div> :
+          b.cards ? (
+            <div class:list={["cs-cards", { contain: b.contain }]} style={`--cols:${b.cols || 3}`}>
+              {b.cards.map((c) => (
+                <div class="cs-card">
+                  {c.img && <div class="cs-card-m"><img src={src(c.img)} alt="" width={dim(c.img)[0]} height={dim(c.img)[1]} loading="lazy" decoding="async" /></div>}
+                  <h4>{c.title}</h4>
+                  {c.text && <p>{c.text}</p>}
+                </div>
+              ))}
+            </div>
+          ) : null
+        ))}
+      </div>
+    </section>
+  ))}
+
+  {data.next && (
+    <div class="cs-next"><a href={url(`/${data.next}`)}>Next Project</a></div>
+  )}
+</article>
+
+<style>
+  .cs { max-width: 1200px; margin: 0 auto; padding-inline: var(--gutter); box-sizing: content-box; }
+  .cs-top { position: relative; }
+  .cs-title { height: 540px; display: flex; align-items: flex-end; padding-bottom: 60px; box-sizing: border-box; }
+  .cs-title h1 { font-size: 90px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; max-width: 960px; }
+  .cs-info { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 50px; }
+  .cs-intro { grid-column: 1 / span 6; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.2; color: var(--white); }
+  .cs-meta { grid-column: 7 / span 4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 50px; row-gap: 21px; margin: 0; align-content: start; }
+  .cs-meta dt, .cs-meta dd { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.2; }
+  .cs-meta dt { color: var(--white-50); }
+  .cs-meta dd { color: var(--white); }
+  .cs-meta div:nth-child(1) { order: 1; } .cs-meta div:nth-child(2) { order: 2; } .cs-meta div:nth-child(3) { order: 3; } .cs-meta div:nth-child(4) { order: 4; }
+  .cs-link { margin-top: 32px; }
+
+  .cs-hero { margin-top: 90px; border-radius: 10px; overflow: hidden; background: #181716; }
+  .cs-hero img, .cs-hero video { display: block; width: 100%; height: auto; max-height: 820px; object-fit: cover; }
+
+  .cs-sec { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 48px; margin-top: 120px; scroll-margin-top: 120px; }
+  .cs-label h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+  .cs-label p { margin-top: 12px; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; text-transform: uppercase; color: var(--white-50); }
+  .cs-body { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .cs-p { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; color: var(--white-50); max-width: 760px; }
+  .cs-p + .cs-p { margin-top: -8px; }
+  .cs-lead { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: var(--white); max-width: 760px; }
+  .cs-h { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--white); margin-top: 8px; }
+  .cs-h + .cs-p, .cs-h + .cs-list { margin-top: -8px; }
+  .cs-lab { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; text-transform: uppercase; color: var(--white-50); }
+  .cs-lab + .cs-list { margin-top: -12px; }
+  .cs-list { margin: 0; padding-left: 1.2em; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.6; color: var(--white-50); }
+  .cs-fig { margin: 0; }
+  .cs-fig img, .cs-fig video { display: block; width: 100%; height: auto; border-radius: 4px; background: #181716; }
+  .cs-fig.half { max-width: calc(50% - 12px); }
+  .cs-fig figcaption { margin-top: 12px; font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: var(--white-50); }
+  .cs-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .cs-yt { position: relative; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: #181716; }
+  .cs-hero .cs-yt { border-radius: 0; }
+  .cs-yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .cs-cards { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
+  .cs-card-m { aspect-ratio: 1; border-radius: 4px; overflow: hidden; background: #181716; margin-bottom: 12px; }
+  .cs-card-m img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .contain .cs-card-m { background: transparent; display: grid; place-items: center; aspect-ratio: 4 / 3; }
+  .contain .cs-card-m img { width: auto; height: auto; max-width: 70%; max-height: 80%; object-fit: contain; }
+  .cs-card h4 { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--white); }
+  .cs-card p { margin-top: 12px; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; color: var(--white-50); white-space: pre-line; }
+
+  .cs-next { padding: 180px 0 120px; text-align: center; }
+  .cs-next a { font-size: 90px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; color: var(--white); transition: color 0.2s; }
+  .cs-next a:hover { color: var(--white-50); }
+
+  @media (max-width: 1199.98px) {
+    .cs-title { padding-bottom: 30px; }
+    .cs-info { display: block; }
+    .cs-meta { margin-top: 44px; column-gap: 24px; }
+    .cs-hero { margin-top: 70px; }
+    .cs-sec { grid-template-columns: minmax(0, 1fr); margin-top: 80px; }
+    .cs-label { margin-bottom: 24px; }
+    .cs-label p { font-size: 14px; }
+  }
+  @media (max-width: 809.98px) {
+    .cs-title h1 { font-size: clamp(48px, 15vw, 90px); }
+    .cs-meta { margin-top: 24px; }
+    .cs-hero { margin-top: 60px; }
+    .cs-sec { margin-top: 64px; }
+    .cs-label h2 { font-size: 20px; }
+    .cs-grid, .cs-cards { grid-template-columns: minmax(0, 1fr); }
+    .cs-fig.half { max-width: 100%; }
+    .cs-next { padding: 120px 0 80px; }
+    .cs-next a { font-size: 56px; }
+  }
+</style>
