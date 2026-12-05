@@ -15,8 +15,6 @@ def blurvid(src,bg,cap):
     return f'<figure class="tx-fig"><div class="tx-blur" style="background-image:url({A}{bg})"><video src="{src}" muted loop playsinline preload="metadata"></video></div>' + (f'<figcaption class="tx-cap">{cap}</figcaption>' if cap else '') + '</figure>'
 
 assert 'tx-blur' not in str(s), 'already applied'
-# Context: the starting point
-rt('Drivers listen').insert_after(frag(fig('start-home.jpg','Starting point: the in-car video home',840,473,'tx-two3')))
 # Oversized images
 add_class(wrapper('vIxoEBhg'),'tx-half')
 for k in ['2RrsY7','nRKmfu','yEUFz8']: add_class(wrapper(k),'tx-two3')
