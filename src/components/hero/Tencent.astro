@@ -1,0 +1,252 @@
+---
+// Tencent Video FM: hero case study, written on the decision-led structure
+// (one-line result, at a glance, why, principles, decisions with trade-offs, outcome).
+import { url } from "../../data/home.js";
+import sizes from "../../data/framer-sizes.json";
+const I = (f) => url(`/framer/images/${f}`);
+const T = (f) => url(`/assets/tencent/${f}`);
+const V = (f) => url(`/framer/assets/${f}`);
+const dim = (f) => sizes[f] || [1600, 1000];
+const fx = (f) => ({ src: I(f), width: dim(f)[0], height: dim(f)[1] });
+export const sections = [
+  ["why", "Why FM"], ["structure", "Structure"], ["decisions", "Decisions"],
+  ["experience", "The experience"], ["outcome", "Outcome"], ["more", "Also at Tencent"], ["reflection", "Reflection"],
+];
+---
+<article class="cs hc">
+  <header class="cs-top">
+    <div class="cs-title"><h1>Tencent Video FM for Cars</h1></div>
+    <p class="hc-line">A listening channel for in-car screens. I designed it from zero during my internship, and it shipped to 120K+ vehicles.</p>
+    <dl class="hc-glance">
+      <div><dt>Problem</dt><dd>Drivers listen more than they watch, but Tencent Video had no listening experience on any platform.</dd></div>
+      <div><dt>My role</dt><dd>Experience design intern. I owned FM end to end: structure, home layout, card system, interaction and QA.</dd></div>
+      <div><dt>Key decisions</dt><dd>Resume comes first. All eight categories in one row. Browse-first home, settled with the PM on a car-sized screen.</dd></div>
+      <div><dt>Result</dt><dd>Shipped to 120K+ vehicles. The first listening experience on any Tencent Video platform.</dd></div>
+    </dl>
+  </header>
+
+  <div class="cs-hero"><img {...fx("yJvzW8yT6Efo2Ms9LmGNfBnKeo.png")} alt="FM on an in-car display" /></div>
+
+  <section class="cs-sec" id="why">
+    <div class="cs-label"><h2>Why FM</h2><p>01</p></div>
+    <div class="cs-body">
+      <p class="cs-lead">In-car use was shifting toward audio. Tencent Video already had an in-car video app, but nothing to listen to.</p>
+      <p class="cs-p">FM had to work for someone who is driving, and it had to grow out of a catalog built for watching. For Tencent, it put the existing catalog in front of drivers during time they couldn't spend watching.</p>
+      <p class="cs-p">Three constraints became the rules I checked every later decision against.</p>
+      <div class="hc-princ">
+        <div><i>Principle 1</i><b>Readable at a glance</b><span>Large, short labels that stay safe to read while driving.</span></div>
+        <div><i>Principle 2</i><b>Familiar controls</b><span>Follow how drivers already operate the car system.</span></div>
+        <div><i>Principle 3</i><b>Built on the catalog</b><span>Moving from watching to listening should feel natural.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="structure">
+    <div class="cs-label"><h2>Structure</h2><p>02</p></div>
+    <div class="cs-body">
+      <p class="cs-p">FM sits in the global navigation next to the video channels. Inside are four modules: category shortcuts, recommendations, personalized listening and recent history. Every path ends in one-tap play.</p>
+      <img class="hc-img" {...fx("yvGeho28KUApM0sBPL7pwppwXlY.png")} alt="FM information architecture" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="cs-sec" id="decisions">
+    <div class="cs-label"><h2>Decisions</h2><p>03</p></div>
+    <div class="cs-body">
+      <p class="cs-lead">Drivers mostly return to what they were already listening to, and rarely search from scratch while driving.</p>
+      <p class="cs-p">That one observation shaped the home. It should be a place to resume first and a place to discover second.</p>
+
+      <div class="hc-dec">
+        <span class="hc-k">Decision 01 · Principle 1</span>
+        <h3>Resume comes first</h3>
+        <div class="hc-two">
+          <figure><img {...fx("bNrVnm8rDkb7LIxZg7PvWA4HB3k.png")} alt="" loading="lazy" /><figcaption><span>Option A · Balanced</span>Curated rows and the feed get equal room, so nothing leads. It asks the driver to choose.</figcaption></figure>
+          <figure><img {...fx("vIxoEBhg60AFyGWY3xJ3BiR0kHc.png")} alt="" loading="lazy" /><figcaption><span>Option B · Recommendations and history first</span>Curated verticals surface faster. The feed gets less exposure.</figcaption></figure>
+        </div>
+        <img class="hc-img" {...fx("UNNjQeQqrkT5CBLkUOGBkRW0.png")} alt="Final FM home" loading="lazy" />
+        <dl class="hc-why">
+          <div><dt>Chose</dt><dd>B, sharpened. The first card is always the last program, with live progress and one-tap resume. Collections follow, categories and the feed sit lower.</dd></div>
+          <div><dt>Why</dt><dd>Resuming is the most common thing a driver does, so it should take one glance and one tap.</dd></div>
+          <div><dt>Gave up</dt><dd>The exploratory feed moved below the fold and gets less exposure.</dd></div>
+        </dl>
+      </div>
+
+      <div class="hc-dec">
+        <span class="hc-k">Decision 02 · Principles 1 and 2</span>
+        <h3>All eight categories in one row</h3>
+        <div class="hc-three">
+          <figure><img src={T("cat-tworow.jpg")} width="1066" height="600" alt="" loading="lazy" /><figcaption><b><span class="hc-x">✕</span> Two rows</b>Pushes the content feed below the fold.</figcaption></figure>
+          <figure><img src={T("cat-swipe.jpg")} width="1066" height="600" alt="" loading="lazy" /><figcaption><b><span class="hc-x">✕</span> Five visible, swipe for more</b>Three categories sit off-screen and cost extra moves.</figcaption></figure>
+          <figure><img src={T("cat-onerow.jpg")} width="1066" height="600" alt="" loading="lazy" /><figcaption><b>✓ All eight in one row</b>Every category is visible at once.</figcaption></figure>
+        </div>
+        <dl class="hc-why">
+          <div><dt>Chose</dt><dd>One row of eight.</dd></div>
+          <div><dt>Why</dt><dd>A hidden category costs a swipe while driving. Two rows cost the feed its place on the first screen.</dd></div>
+          <div><dt>Gave up</dt><dd>Each button is narrower. It works because every category name is two to four characters.</dd></div>
+        </dl>
+      </div>
+
+      <div class="hc-dec">
+        <span class="hc-k">Decision 03 · The hardest one</span>
+        <h3>Browse-first, with quick play kept as one row</h3>
+        <p class="cs-p">My team wanted the player as the hero, taking about half the screen with one-tap play. The PM wanted browse and discovery first, within the in-car design system rules. Instead of arguing over static frames, I built both directions and we reviewed them with designers and engineers on a car-sized screen.</p>
+        <figure class="hc-narrow"><img {...fx("2RrsY7fre7NmJET9JnwEKHasA.png")} alt="Review setup on a car-sized screen" loading="lazy" /><figcaption class="hc-cap">Review setup on a car-sized screen</figcaption></figure>
+        <dl class="hc-why">
+          <div><dt>Chose</dt><dd>Browse-first. Quick play stayed as one "continue last episode" row.</dd></div>
+          <div><dt>Why</dt><dd>At real size, the browse layout held up. The continue row kept the strongest part of the player-first idea.</dd></div>
+          <div><dt>Gave up</dt><dd>A large player on the home screen.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="experience">
+    <div class="cs-label"><h2>The experience</h2><p>04</p></div>
+    <div class="cs-body">
+      <div class="hc-cards">
+        <div>
+          <h3 class="cs-h">Cards readable at a glance</h3>
+          <p class="cs-p">Over 85% of the audio catalog has vertical art, so vertical posters are the default. A category card takes its poster's color, so the collection reads before its title.</p>
+        </div>
+        <img {...fx("WSpZ1b70LugnnyEgtQ6rEMudg.png")} alt="Continue Listening card" loading="lazy" />
+        <img {...fx("jAMzomv7UMsWyjCQfoGl5r3Jk.png")} alt="Category card" loading="lazy" />
+      </div>
+      <h3 class="cs-h">Swipe to browse, tap to play</h3>
+      <p class="cs-p">Vertical scroll moves between sections. Filters update the grid in place, so drivers never jump pages or lose their spot.</p>
+      <div class="hc-blur" style={`background-image:url(${T("blur-tuIFciBTGUNtj0BJnYOFpS5Tp8I.jpg")})`}><video src={V("tuIFciBTGUNtj0BJnYOFpS5Tp8I.mp4")} muted loop playsinline preload="metadata"></video></div>
+      <div class="hc-blur" style={`background-image:url(${T("blur-jQEHawPwbVfryoRv8hY8tYnrs.jpg")})`}><video src={V("jQEHawPwbVfryoRv8hY8tYnrs.mp4")} muted loop playsinline preload="metadata"></video></div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="outcome">
+    <div class="cs-label"><h2>Outcome</h2><p>05</p></div>
+    <div class="cs-body">
+      <div class="hc-stats">
+        <div><b>120K+</b><span>vehicles shipped with the FM channel</span></div>
+        <div><b>First</b><span>listening experience on any Tencent Video platform</span></div>
+        <div><b>15+</b><span>iterations shipped and QA'd across TV, tablet, phone and car</span></div>
+      </div>
+      <img class="hc-img" {...fx("fn5AX9v3s63HwiYkz4LNtP5cvQ.png")} alt="The FM channel as shipped, in dark and light themes" loading="lazy" />
+      <h3 class="cs-h">What I'd look at next</h3>
+      <p class="cs-p">I left before post-launch data came in. These are the numbers I'd check first: how often a session starts from the Continue card, time from opening FM to playback, and how much the category row gets used next to the feed.</p>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="more">
+    <div class="cs-label"><h2>Also at Tencent</h2><p>06</p></div>
+    <div class="cs-body">
+      <div class="hc-two">
+        <div>
+          <h3 class="cs-h">TV home: navigation moves left</h3>
+          <p class="cs-p hc-gap">The top tab bar became a fixed 128px left rail and content shrank from 1740px to 1600px, so all six poster sizes were rebuilt at 0.92 scale. I designed the new components and focus states, including a preview card that scales to 110% on focus and plays the trailer after three seconds.</p>
+        </div>
+        <div>
+          <h3 class="cs-h">WeTV: AI subtitles you can see coming</h3>
+          <p class="cs-p hc-gap">Generating subtitles in a new language takes time, so I made the wait visible: a toast when it starts, progress in the list, then subtitles that simply appear.</p>
+        </div>
+      </div>
+      <div class="hc-two">
+        <div class="hc-two hc-tight"><img src={T("tv-before.jpg")} width="960" height="1300" alt="TV home before: top navigation" loading="lazy" /><img src={T("tv-after.jpg")} width="960" height="1300" alt="TV home after: left rail" loading="lazy" /></div>
+        <div class="hc-stack"><img src={T("ai-1.jpg")} width="810" height="374" alt="Toast: subtitles are being generated" loading="lazy" /><img src={T("ai-3.jpg")} width="810" height="374" alt="Bilingual subtitles ready" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="reflection">
+    <div class="cs-label"><h2>Reflection</h2><p>07</p></div>
+    <div class="cs-body">
+      <h3 class="cs-h">Settle disagreements on the real screen</h3>
+      <p class="cs-p">A prototype on a car-sized display resolved what reviews of static frames could not.</p>
+      <h3 class="cs-h">Keep the brand, adapt the interaction</h3>
+      <p class="cs-p">TV, car and phone share one visual language. Focus behavior, hierarchy and density change with viewing distance and attention.</p>
+    </div>
+  </section>
+
+  <div class="cs-next"><a href={url("/pocketpal")}>Next Project</a></div>
+</article>
+
+<style>
+  .cs { max-width: 1200px; margin: 0 auto; padding-inline: var(--gutter); box-sizing: content-box; }
+  .cs-title { height: 480px; display: flex; align-items: flex-end; padding-bottom: 28px; box-sizing: border-box; }
+  .cs-title h1 { font-size: 90px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; max-width: 960px; }
+  .hc-line { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: var(--white); max-width: 760px; }
+  .hc-glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 56px 0 0; }
+  .hc-glance div { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 12px; }
+  .hc-glance dt { font-size: 13px; color: var(--white-50); margin-bottom: 8px; }
+  .hc-glance dd { margin: 0; font-size: 15px; line-height: 1.4; color: var(--white); }
+  .cs-hero { margin-top: 72px; border-radius: 10px; overflow: hidden; background: #181716; }
+  .cs-hero img { display: block; width: 100%; height: auto; }
+
+  .cs-sec { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 48px; margin-top: 140px; scroll-margin-top: 120px; }
+  .cs-label h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+  .cs-label p { margin-top: 12px; font-size: 13px; font-weight: 500; text-transform: uppercase; color: var(--white-50); }
+  .cs-body { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .cs-p { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; color: var(--white-50); max-width: 608px; }
+  .cs-lead { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: var(--white); max-width: 640px; }
+  .cs-h { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--white); margin-top: 8px; }
+  .cs-h + .cs-p { margin-top: -12px; }
+  .hc-gap { margin-top: 12px !important; }
+  img, video { display: block; width: 100%; height: auto; border-radius: 4px; background: #181716; }
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--white-50); }
+  figcaption span, .hc-cap { display: block; font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--white-50); margin-bottom: 6px; }
+  figcaption b { display: block; font-weight: 500; color: var(--white); margin-bottom: 4px; }
+  figcaption b .hc-x { display: inline; margin: 0; font-size: inherit; letter-spacing: 0; text-transform: none; color: var(--grey); }
+
+  .hc-princ { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .hc-princ div { background: #181716; border-radius: 4px; padding: 20px; }
+  .hc-princ i { font-style: normal; font-size: 13px; color: var(--white-50); }
+  .hc-princ b { display: block; font-weight: 500; font-size: 17px; margin: 8px 0 6px; color: var(--white); }
+  .hc-princ span { font-size: 15px; line-height: 1.4; color: var(--white-50); }
+
+  .hc-dec { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 24px; margin-top: 24px; display: flex; flex-direction: column; gap: 24px; }
+  .hc-k { font-size: 13px; color: var(--white-50); }
+  .hc-dec h3 { font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-top: -14px; color: var(--white); }
+  .hc-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; }
+  .hc-why dt { font-size: 15px; color: var(--white); margin-bottom: 6px; }
+  .hc-why dd { margin: 0; font-size: 15px; line-height: 1.4; color: var(--white-50); }
+
+  .hc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .hc-tight { gap: 12px; }
+  .hc-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .hc-stack { display: flex; flex-direction: column; gap: 12px; }
+  .hc-narrow { max-width: 66.667%; }
+  .hc-cards { display: grid; grid-template-columns: minmax(0, 1fr) 180px 180px; gap: 24px; align-items: end; }
+  .hc-cards > div { align-self: start; display: flex; flex-direction: column; gap: 24px; }
+  .hc-cards .cs-p { margin-top: -12px; }
+
+  .hc-blur { border-radius: 10px; padding: 6% 9%; background: #181716 center / cover no-repeat; }
+  .hc-blur video { border-radius: 6px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+
+  .hc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .hc-stats b { display: block; font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: var(--white); }
+  .hc-stats span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.4; color: var(--white-50); }
+
+  .cs-next { padding: 180px 0 120px; text-align: center; }
+  .cs-next a { font-size: 90px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; color: var(--white); transition: color 0.2s; white-space: nowrap; }
+  .cs-next a:hover { color: var(--white-50); }
+
+  @media (max-width: 1199.98px) {
+    .cs-title { height: 400px; }
+    .hc-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cs-hero { margin-top: 56px; }
+    .cs-sec { grid-template-columns: minmax(0, 1fr); margin-top: 96px; }
+    .cs-label { margin-bottom: 24px; }
+  }
+  @media (max-width: 809.98px) {
+    .cs-title { height: 300px; }
+    .cs-title h1 { font-size: clamp(48px, 13vw, 90px); }
+    .hc-line { font-size: 20px; }
+    .hc-glance { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 40px; }
+    .cs-sec { margin-top: 72px; }
+    .hc-princ, .hc-why, .hc-stats, .hc-three { grid-template-columns: minmax(0, 1fr); }
+    .hc-two { grid-template-columns: minmax(0, 1fr); }
+    .hc-tight { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hc-narrow { max-width: 100%; }
+    .hc-dec h3 { font-size: 26px; }
+    .hc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hc-cards > div { grid-column: 1 / -1; }
+    .hc-stats b { font-size: 48px; }
+    .cs-next { padding: 120px 0 80px; }
+    .cs-next a { font-size: 50px; }
+  }
+</style>

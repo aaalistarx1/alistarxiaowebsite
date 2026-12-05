@@ -39,7 +39,7 @@ const { intro = false, current = "" } = Astro.props;
 
 <style>
   /* ---------- Header ---------- */
-  .hdr { position: fixed; top: 0; left: 0; right: 0; height: 80px; z-index: 10; display: flex; align-items: center; pointer-events: none; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .hdr { position: fixed; top: 0; left: 0; right: 0; height: 80px; z-index: 10; font-family: var(--font); display: flex; align-items: center; pointer-events: none; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
   .hdr.away { transform: translateY(-100%); }
   .hdr.away .hdr-in { pointer-events: none; }
   .hdr-row { width: 100%; height: 40px; position: relative; }
