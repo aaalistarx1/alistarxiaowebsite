@@ -1,0 +1,53 @@
+---
+// Project pages, converted from the published Framer pages (see export/convert.py).
+// Each page's markup and styles live in src/framer/<slug>.html and .css.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { url } from "../data/home.js";
+
+const htmls = import.meta.glob("../framer/*.html", { query: "?raw", import: "default", eager: true });
+const csss = import.meta.glob("../framer/*.css", { query: "?raw", import: "default", eager: true });
+const meta = {
+  tencent: "Tencent Video", moomoo: "Moomoo", homi: "Homi", "ar-sephora": "AR Sephora Shopping",
+  "story-bricks": "Story Bricks", pocketpal: "PocketPal", poetree: "Poetree", "listen-to-nature": "Listen to Nature",
+  "ar-simonsays": "AR Simon Says", "ar-effects": "Instagram AR Effects", "milk-plastic": "Milk Plastic",
+  echoverse: "Echoverse", resume: "Resume", "random-fluctuation": "Random Fluctuation",
+};
+export function getStaticPaths() {
+  const files = import.meta.glob("../framer/*.html");
+  return Object.keys(files).map((f) => ({ params: { project: f.split("/").pop().replace(".html", "") } }));
+}
+const { project } = Astro.params;
+const B = import.meta.env.BASE_URL.replace(/\/$/, "");
+const body = htmls[`../framer/${project}.html`].replaceAll("__BASE__", B);
+const css = csss[`../framer/${project}.css`].replaceAll("__BASE__", B);
+const title = meta[project] || project;
+---
+<Base title={`${title} · Alistar Qian Xiao`}>
+  <Fragment set:html={`<style>${css}</style>`} />
+  <Header current={url(`/${project}`)} />
+  <div id="main" class="fr-page" set:html={body} />
+  <Footer />
+  <script>
+    import "../scripts/page.js";
+    import "../scripts/framer-page.js";
+  </script>
+</Base>
+
+<style is:global>
+  .spb {
+    position: fixed; left: 50%; bottom: 24px; z-index: 9; display: flex; flex-direction: column; gap: 12px;
+    padding: 13px 30px 15px; max-width: calc(100vw - 32px); border-radius: 999px; background: rgba(28, 28, 28, 0.94);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-sizing: border-box;
+    opacity: 0; transform: translate(-50%, 12px); pointer-events: none;
+    transition: opacity .45s cubic-bezier(.2,.7,.2,1), transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .spb.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .spb-row { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .spb-row::-webkit-scrollbar { display: none; }
+  .spb-row a { font-family: var(--font); font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.5); white-space: nowrap; transition: color .5s ease; }
+  .spb-row a.cur { color: #fff; }
+  .spb-track { height: 2px; border-radius: 1px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+  .spb-bar { height: 100%; width: 100%; background: #fff; transform-origin: left; transform: scaleX(0); will-change: transform; }
+</style>
