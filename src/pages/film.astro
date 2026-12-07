@@ -66,10 +66,11 @@ const num = (i) => String(i + 1).padStart(2, "0");
 
   .strip-wrap { padding-left: var(--gutter); }
   .strip {
-    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter);
+    display: flex; gap: 16px; overflow-x: auto; scroll-padding-left: var(--gutter);
     padding-right: var(--gutter); padding-bottom: 14px; outline: none;
     scrollbar-width: thin; scrollbar-color: #3a3734 transparent;
   }
+  @media (hover: none) { .strip { scroll-snap-type: x mandatory; } }
   .fr { flex: none; margin: 0; height: min(62vh, 600px); display: flex; flex-direction: column; gap: 8px; scroll-snap-align: start; }
   .fr-ph { flex: none; height: calc(100% - 26px); overflow: hidden; border-radius: 4px; background: #181716; cursor: zoom-in; }
   .fr-ph img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.3s; }

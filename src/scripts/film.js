@@ -5,12 +5,25 @@ document.getElementById("flPrev").addEventListener("click", () => step(-1));
 document.getElementById("flNext").addEventListener("click", () => step(1));
 
 // A plain mouse wheel scrolls the strip sideways while the pointer is over it.
+// The wheel is slowed down and eased so photos glide past instead of jumping.
+const WHEEL_SPEED = 0.35, EASE = 0.08;
+let target = null, raf = 0;
+const glide = () => {
+  if (target === null) { raf = 0; return; }
+  const d = target - strip.scrollLeft;
+  if (Math.abs(d) < 0.5) { strip.scrollLeft = target; target = null; raf = 0; return; }
+  strip.scrollLeft += d * EASE;
+  raf = requestAnimationFrame(glide);
+};
 strip.addEventListener("wheel", (e) => {
-  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
   const max = strip.scrollWidth - strip.clientWidth;
-  if ((e.deltaY < 0 && strip.scrollLeft <= 0) || (e.deltaY > 0 && strip.scrollLeft >= max - 1)) return;
+  const from = target ?? strip.scrollLeft;
+  if ((e.deltaY < 0 && from <= 0) || (e.deltaY > 0 && from >= max - 1)) return;
   e.preventDefault();
-  strip.scrollBy({ left: e.deltaY });
+  const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+  target = Math.max(0, Math.min(max, from + dy * WHEEL_SPEED));
+  if (!raf) raf = requestAnimationFrame(glide);
 }, { passive: false });
 
 const srcs = window.__FILMSRC || [];
