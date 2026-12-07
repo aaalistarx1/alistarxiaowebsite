@@ -1,4 +1,4 @@
-/* Shared styles for the hero case studies (Tencent, Homi). */
+/* Shared styles for the hero case studies (Tencent, Homi, Moomoo). */
 .hc { max-width: 1200px; margin: 0 auto; padding-inline: var(--gutter); box-sizing: content-box; }
   .hc .cs-title { height: 480px; display: flex; align-items: flex-end; padding-bottom: 28px; box-sizing: border-box; }
   .hc .cs-title h1 { font-size: 90px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; max-width: 960px; }
@@ -101,4 +101,37 @@
 @media (max-width: 809.98px) {
   .hc .hc-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hc .hc-quote { font-size: 19px; }
+}
+
+/* Moomoo additions */
+.hc .hc-blur img { border-radius: 6px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); background: none; }
+.hc .hc-panel { border-radius: 10px; padding: 6% 9%; background: #181716; }
+.hc .hc-panel img { background: none; }
+.hc .hc-why4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hc .hc-tint { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); gap: 24px; }
+.hc .hc-menu { max-width: 40%; }
+.hc .hc-tbl { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.hc .hc-tbl th { text-align: left; font-size: 13px; font-weight: 400; color: var(--white-50); padding: 0 16px 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.hc .hc-tbl td { padding: 12px 16px 12px 0; color: var(--white-50); border-bottom: 1px solid rgba(255, 255, 255, 0.12); vertical-align: top; }
+.hc .hc-tbl td:first-child { color: var(--white); width: 22%; }
+.hc .hc-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.hc .hc-flow > div { position: relative; display: flex; flex-direction: column; gap: 10px; padding-right: 20px; }
+.hc .hc-flow > div:not(:last-child)::after { content: ""; position: absolute; top: 19px; right: 0; width: 20px; height: 1px; background: var(--white-50); }
+.hc .hc-pill { display: flex; align-items: center; justify-content: center; height: 38px; padding: 0 10px; border: 1px solid var(--white-50); border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; text-transform: uppercase; color: var(--white); white-space: nowrap; }
+.hc .hc-branch .hc-pill + .hc-pill { border-style: dashed; }
+.hc .hc-flow p { margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: var(--white-50); }
+@media (max-width: 1199.98px) {
+  .hc .hc-why4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 809.98px) {
+  .hc .hc-why4, .hc .hc-flow { grid-template-columns: minmax(0, 1fr); }
+  .hc .hc-flow { gap: 14px; }
+  .hc .hc-flow > div { padding-right: 0; }
+  .hc .hc-flow > div::after { display: none; }
+  .hc .hc-pill { justify-content: flex-start; padding: 0 16px; width: max-content; }
+  .hc .hc-branch { flex-direction: row !important; flex-wrap: wrap; }
+  .hc .hc-branch p { flex-basis: 100%; }
+  .hc .hc-tint { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hc .hc-menu { max-width: 70%; }
+  .hc .hc-tbl td:first-child { width: 30%; }
 }

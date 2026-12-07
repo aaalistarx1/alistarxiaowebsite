@@ -1,0 +1,150 @@
+---
+// Moomoo NX: hero case study on the shared decision-led structure (see hero.css).
+import { url } from "../../data/home.js";
+import "../../styles/hero.css";
+const M = (f) => url(`/assets/moomoo/${f}`);
+export const sections = [
+  ["context", "Context"], ["system", "The system"], ["decisions", "Decisions"],
+  ["details", "Details"], ["shipped", "What shipped"], ["reflection", "Reflection"],
+];
+---
+<article class="hc">
+  <header class="cs-top">
+    <div class="cs-title"><h1>Moomoo NX</h1></div>
+    <p class="hc-line">Moomoo NX is the next generation of Moomoo’s desktop trading app, built from resizable widgets. I designed five of them to stay readable from 200px to full screen.</p>
+    <dl class="hc-glance">
+      <div><dt>Problem</dt><dd>Traders resize widgets side by side. Dense market data has to stay readable at every width.</dd></div>
+      <div><dt>My role</dt><dd>UI/UX design intern. Five widgets, interaction and visual.</dd></div>
+      <div><dt>Key decisions</dt><dd>What each widget keeps at 200px. How tint marks each price level.</dd></div>
+      <div><dt>Result</dt><dd>Launched in Moomoo NX.</dd></div>
+    </dl>
+  </header>
+
+  <div class="cs-hero"><img src={M("hero.webp")} width="2400" height="1500" alt="Moomoo NX in light and dark themes" /></div>
+
+  <section class="cs-sec" id="context">
+    <div class="cs-label"><h2>Context</h2><p>01</p></div>
+    <div class="cs-body">
+      <p class="cs-lead">Moomoo had the features. The interface was falling behind.</p>
+      <p class="cs-p">Traders wanted richer charts, live updates and a modern look. Moomoo NX (Next Generation) redesigned the UI and UX around that.</p>
+      <div class="hc-two">
+        <figure><div class="hc-panel"><img src={M("before.webp")} width="1600" height="1040" alt="The previous desktop app" loading="lazy" /></div><figcaption class="hc-cap">Before · the previous desktop app</figcaption></figure>
+        <figure><div class="hc-blur" style={`background-image:url(${M("blur-moo.jpg")})`}><img src={M("after.webp")} width="1600" height="1040" alt="Moomoo NX" loading="lazy" /></div><figcaption class="hc-cap">After · Moomoo NX</figcaption></figure>
+      </div>
+      <p class="cs-p">My part was density. On desktop, traders place chart, order book and brokers side by side and resize each one. Every widget has to work at any width.</p>
+      <p class="cs-p">I was new to trading, so I worked each widget through with the PM before drafting.</p>
+      <div class="hc-flow">
+        <div><span class="hc-pill">Problem</span></div>
+        <div><span class="hc-pill">Consult the PM</span><p>Clarified which information traders need first.</p></div>
+        <div class="hc-branch"><span class="hc-pill">Draft</span><span class="hc-pill">Communicate</span><p>Aligned with the PM on information hierarchy while drafting.</p></div>
+        <div><span class="hc-pill">Improve</span><p>When the interaction designer and PM disagreed, I explained the design rationale and brought them into one discussion.</p></div>
+        <div><span class="hc-pill">Self-learn</span><p>Studied stocks and options so the designs used trading concepts correctly.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="system">
+    <div class="cs-label"><h2>The system</h2><p>02</p></div>
+    <div class="cs-body">
+      <p class="cs-p">The team’s standard: widgets snap to six widths, 200px is the floor, and each widget follows one stretch strategy.</p>
+      <figure><img src={M("widths.webp")} width="1600" height="551" alt="Time and sales at 200, 240, 360, 640, 776 and 1004px" loading="lazy" /><figcaption class="hc-cap">Time &amp; sales at each width step, 200 to 1004px</figcaption></figure>
+      <p class="cs-p">I applied the standard to five widgets and designed every step, from 200px to full width.</p>
+      <table class="hc-tbl">
+        <thead><tr><th>Strategy</th><th>What changes</th><th>My widgets</th></tr></thead>
+        <tbody>
+          <tr><td>Rearrange</td><td>Rows keep their size and reflow into more columns</td><td>Time &amp; sales, broker queue</td></tr>
+          <tr><td>Re-layout</td><td>Stacked at the narrowest, side by side when wider</td><td>Order book, market depth</td></tr>
+          <tr><td>Fixed layout</td><td>Layout and spacing stay. Only the visible range changes</td><td>Related ETFs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="decisions">
+    <div class="cs-label"><h2>Decisions</h2><p>03</p></div>
+    <div class="cs-body">
+      <p class="cs-lead">At every width, I asked the same question: what does a trader need to act?</p>
+
+      <div class="hc-dec">
+        <span class="hc-k">Decision 01 · Order book</span>
+        <h3>At 200px, keep prices and sizes, drop the labels</h3>
+        <figure><img src={M("orderbook.webp")} width="2508" height="1143" alt="Order book at 200, 256 and 360px" loading="lazy" /><figcaption class="hc-cap">Order book at 200, 256 and 360px</figcaption></figure>
+        <dl class="hc-why hc-why4">
+          <div><dt>Chose</dt><dd>Drop the Bid/Ask labels and stack the sides. From 256px, side by side.</dd></div>
+          <div><dt>Considered</dt><dd>Keep the labels and shrink the text. Prices got too small to read.</dd></div>
+          <div><dt>Why</dt><dd>Traders act on price and size. Color already marks the side.</dd></div>
+          <div><dt>Gave up</dt><dd>Labels at the smallest size.</dd></div>
+        </dl>
+      </div>
+
+      <div class="hc-dec">
+        <span class="hc-k">Decision 02 · Broker queue</span>
+        <h3>Rearrange rows instead of shrinking them</h3>
+        <figure><img src={M("brokers.webp")} width="2508" height="1212" alt="Broker queue at 200, 256 and 360px" loading="lazy" /><figcaption class="hc-cap">Broker queue at 200, 256 and 360px</figcaption></figure>
+        <dl class="hc-why hc-why4">
+          <div><dt>Chose</dt><dd>Rows keep their size and reflow into more columns.</dd></div>
+          <div><dt>Considered</dt><dd>Smaller text to fit more brokers in one column.</dd></div>
+          <div><dt>Why</dt><dd>Broker names are long. Shrunk, they stop being readable.</dd></div>
+          <div><dt>Gave up</dt><dd>Names truncate when narrow.</dd></div>
+        </dl>
+      </div>
+
+      <div class="hc-dec">
+        <span class="hc-k">Decision 03 · Color</span>
+        <h3>Two tint levels: price rows stand out, broker rows stay quiet</h3>
+        <div class="hc-tint">
+          <figure><img src={M("tint-light.webp")} width="1032" height="1316" alt="Light theme bid/ask and brokers" loading="lazy" /><figcaption class="hc-cap">Light theme · 15% / 5%</figcaption></figure>
+          <figure><img src={M("tint-dark.webp")} width="1032" height="1320" alt="Dark theme bid/ask and brokers" loading="lazy" /><figcaption class="hc-cap">Dark theme · 20% / 8%</figcaption></figure>
+        </div>
+        <dl class="hc-why hc-why4">
+          <div><dt>Chose</dt><dd>Light theme: 15% on price rows, 5% on the brokers below. Dark theme: 20% and 8%.</dd></div>
+          <div><dt>Considered</dt><dd>One tint for every row.</dd></div>
+          <div><dt>Why</dt><dd>The strong tint shows where each price level starts. The light one marks the side without competing with the numbers. Dark backgrounds absorb color, so both values go up.</dd></div>
+          <div><dt>Gave up</dt><dd>One simple color rule across themes.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="details">
+    <div class="cs-label"><h2>Details</h2><p>04</p></div>
+    <div class="cs-body">
+      <h3 class="cs-h">Tables traders can reshape</h3>
+      <p class="cs-p">Sort any header, drag it to reorder, right-click any row.</p>
+      <img src={M("table.webp")} width="1166" height="532" alt="Table with field settings menu" loading="lazy" />
+      <h3 class="cs-h">One menu for every widget</h3>
+      <p class="cs-p">Every widget: its settings, then detach, add, delete.</p>
+      <div class="hc-narrow hc-menu"><img src={M("menu.webp")} width="525" height="486" alt="Widget menu" loading="lazy" /></div>
+      <h3 class="cs-h">Also explored: navigation icons</h3>
+      <p class="cs-p">Five icon directions for the side navigation. These stayed explorations.</p>
+      <img class="hc-bare" src={M("icons.webp")} width="1600" height="647" alt="Navigation icon explorations" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="cs-sec" id="shipped">
+    <div class="cs-label"><h2>What shipped</h2><p>05</p></div>
+    <div class="cs-body">
+      <div class="hc-stats">
+        <div><b>5</b><span>widgets, interaction and visual</span></div>
+        <div><b>6</b><span>width steps, from 200 to 1004px</span></div>
+        <div><b>2</b><span>themes, light and dark</span></div>
+      </div>
+      <p class="cs-p">All five launched in Moomoo NX.</p>
+      <div class="hc-blur" style={`background-image:url(${M("blur-moo.jpg")})`}><img src={M("final-light.webp")} width="2880" height="1800" alt="Moomoo NX as shipped" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="reflection">
+    <div class="cs-label"><h2>Reflection</h2><p>06</p></div>
+    <div class="cs-body">
+      <h3 class="cs-h">Learn the domain by asking what people act on</h3>
+      <p class="cs-p">I couldn’t judge an order book as a trader, but I could ask what a trader does next.</p>
+      <h3 class="cs-h">A shared standard speeds up every widget</h3>
+      <p class="cs-p">With the stretch strategies set, each new widget started from a known answer. My work went into the edge cases.</p>
+      <h3 class="cs-h">Next time, watch traders</h3>
+      <p class="cs-p">I learned what traders act on through the PM. Watching traders resize their own workspace would have tested those calls directly.</p>
+    </div>
+  </section>
+
+  <div class="cs-next"><a href={url("/ar-sephora")}>Next Project</a></div>
+</article>
