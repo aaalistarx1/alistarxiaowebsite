@@ -1,10 +1,19 @@
 ---
 // PostHog (US Cloud): pageviews, time on page, session replay and CTA click events.
+// Google Analytics 4 (G-2JJ6B053CV): traffic sources and geography; gets the same cta_click events.
 // The project key is public by design; it only allows sending events.
 ---
 <script is:inline>
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister identify alias set_config reset opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing startSessionRecording stopSessionRecording onFeatureFlags getFeatureFlag isFeatureEnabled reloadFeatureFlags group getGroups get_session_id get_distinct_id".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
   if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    const g = document.createElement("script");
+    g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=G-2JJ6B053CV";
+    document.head.appendChild(g);
+    gtag("js", new Date());
+    gtag("config", "G-2JJ6B053CV");
     posthog.init("phc_Bpqj8qKn6bHxjzkcbPRizL7w8xBsduQM78qJGcoXYVh7", {
       api_host: "https://us.i.posthog.com",
       person_profiles: "always",
@@ -16,7 +25,7 @@
   // Conversion events: resume, email, LinkedIn, Lets connect, next project, external project links.
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a");
-    if (!a || !window.posthog || !posthog.capture) return;
+    if (!a) return;
     const href = a.getAttribute("href") || "", text = a.textContent.trim();
     let type = null;
     if (href.startsWith("mailto:")) type = /connect/i.test(text) ? "lets_connect" : "email";
@@ -24,6 +33,8 @@
     else if (/\/resume\/?$/.test(href)) type = "resume";
     else if (text === "Next Project") type = "next_project";
     else if (/AIProjectTree/.test(href)) type = "ai_garden";
-    if (type) posthog.capture("cta_click", { cta: type, href, page: location.pathname });
+    if (!type) return;
+    if (window.posthog && posthog.capture) posthog.capture("cta_click", { cta: type, href, page: location.pathname });
+    gtag("event", "cta_click", { cta: type, link_url: href, page_path: location.pathname });
   }, true);
 </script>
