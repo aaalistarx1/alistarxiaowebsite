@@ -1,8 +1,6 @@
-// Film strip: Previous/Next and arrow keys move the strip; clicking a frame opens it full screen.
+// Film strip: the wheel and arrow keys move the strip; clicking a frame opens it full screen.
 const strip = document.getElementById("strip");
 const step = (d) => strip.scrollBy({ left: d * strip.clientWidth * 0.8, behavior: "smooth" });
-document.getElementById("flPrev").addEventListener("click", () => step(-1));
-document.getElementById("flNext").addEventListener("click", () => step(1));
 
 // A plain mouse wheel scrolls the strip sideways while the pointer is over it.
 // The wheel is slowed down and eased so photos glide past instead of jumping.
