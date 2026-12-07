@@ -6,7 +6,7 @@ document.getElementById("flNext").addEventListener("click", () => step(1));
 
 // A plain mouse wheel scrolls the strip sideways while the pointer is over it.
 // The wheel is slowed down and eased so photos glide past instead of jumping.
-const WHEEL_SPEED = 0.35, EASE = 0.08;
+const WHEEL_SPEED = 0.15, EASE = 0.06;
 let target = null, raf = 0;
 const glide = () => {
   if (target === null) { raf = 0; return; }

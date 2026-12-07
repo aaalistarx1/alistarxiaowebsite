@@ -74,3 +74,12 @@ if (cfg) {
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
 }
+
+// Converted Framer pages clip "Next Project" at its line box, cutting the descender of the j.
+document.querySelectorAll(".fr-page a").forEach((a) => {
+  if (a.textContent.trim() !== "Next Project") return;
+  let e = a.parentElement;
+  for (let i = 0; i < 6 && e && !e.matches("main, body"); i++, e = e.parentElement) {
+    if (getComputedStyle(e).overflow !== "visible") e.style.overflow = "visible";
+  }
+});
