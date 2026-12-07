@@ -22,7 +22,7 @@ document.querySelectorAll(".fr-page video, .cs video").forEach((v) => vio.observ
 // Floating section tabs with one progress line (port of the Framer SectionProgressBar component).
 const SECTIONS = {
 
-  homi: { ids: "challenge,problem,guests,hosts,visual,outcome,reflection", names: "Challenge,Problem,For guests,For hosts,Visual design,Outcome,Reflection", gap: 22 },
+
   "ar-sephora": { ids: "spectacles,architecture,lens-studio,features", names: "Design for Spectacles,System Architecture,Figma to Lens Studio,Features", gap: 28 },
   "story-bricks": { ids: "problem,experience,principles,visual,outcome", names: "Problem,Experience,Design principles,Visual design,Outcome", gap: 28 },
   pocketpal: { ids: "context,problem,research,concept,pocketpal,pocketmentor,final", names: "Context,Problem,Research,Concept,PocketPal,PocketMentor,Final design", gap: 22 },

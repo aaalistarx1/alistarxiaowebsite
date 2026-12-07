@@ -1,0 +1,170 @@
+---
+// Homi: hero case study on the decision-led structure (same layout as Tencent).
+import { url } from "../../data/home.js";
+import sizes from "../../data/framer-sizes.json";
+import "../../styles/hero.css";
+const I = (f) => url(`/framer/images/${f}`);
+const H = (f) => url(`/assets/homi/${f}`);
+const dim = (f) => sizes[f] || [1600, 1000];
+const fx = (f) => ({ src: I(f), width: dim(f)[0], height: dim(f)[1] });
+const blur = `background-image:url(${H("h-blurbg.webp")})`;
+export const sections = [
+  ["gap", "The gap"], ["principles", "Principles"], ["guests", "For guests"], ["hosts", "For hosts"],
+  ["building", "Building it"], ["outcome", "Outcome"], ["reflection", "Reflection"],
+];
+---
+<article class="hc">
+  <header class="cs-top">
+    <div class="cs-title"><h1>Homi</h1></div>
+    <p class="hc-line">Airbnb search and listing, redesigned around an AI agent that asks before it assumes. Built in 48 hours. Fetch.ai track winner at CalHacks 12.0.</p>
+    <dl class="hc-glance">
+      <div><dt>Problem</dt><dd>Guests think in experiences, but search thinks in filters. Hosts have to turn a room into checkboxes.</dd></div>
+      <div><dt>My role</dt><dd>The only designer on a team of four. Research, flows, UI and part of the prototyping.</dd></div>
+      <div><dt>Key decisions</dt><dd>Show what it heard before ranking. Swipe to learn taste. Hosts edit a draft, never a blank form.</dd></div>
+      <div><dt>Result</dt><dd>Fetch.ai track winner. A working web app in 48 hours.</dd></div>
+    </dl>
+  </header>
+
+  <div class="cs-hero"><img {...fx("VUkbYVGKMxr9CNvQm8BP9xhAiU.png")} alt="Homi screens" /></div>
+
+  <section class="cs-sec" id="gap">
+    <div class="cs-label"><h2>The gap</h2><p>01</p></div>
+    <div class="cs-body">
+      <p class="cs-p">The Fetch.ai track asked for an agent that gets what you're trying to do and helps you do it. We looked for a product where how people think and how the system works are far apart. Airbnb came up almost right away.</p>
+      <blockquote class="hc-quote"><small>Sarah, planning a family trip to Lake Tahoe</small>"We're a group of four, so two bedrooms. We'll probably cook, so a big kitchen and a grocery store nearby would be great. And we want somewhere cozy with good sunlight."</blockquote>
+      <div class="hc-two">
+        <div><h3 class="cs-h">Filters catch the facts.</h3><p class="cs-p hc-gap">Four guests, two bedrooms, a kitchen.</p></div>
+        <div><h3 class="cs-h">They drop the feelings.</h3><p class="cs-p hc-gap">Cozy, sunny, groceries nearby. The part she actually cares about.</p></div>
+      </div>
+      <p class="cs-p">Hosts have the mirror image of this problem. Host forums kept raising two things: translating a physical space into amenity checkboxes, and the blank page.</p>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="principles">
+    <div class="cs-label"><h2>Principles</h2><p>02</p></div>
+    <div class="cs-body">
+      <p class="cs-lead">An agent that guesses wrong silently is worse than a filter. So Homi follows three rules.</p>
+      <div class="hc-princ">
+        <div><i>Principle 1</i><b>Ask before assuming</b><span>Start vague, let it ask back, sharpen as you go.</span></div>
+        <div><i>Principle 2</i><b>Show what it understood</b><span>Play back its reading before acting on it.</span></div>
+        <div><i>Principle 3</i><b>Keep every suggestion editable</b><span>AI output is a starting point the person can change.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="guests">
+    <div class="cs-label"><h2>For guests</h2><p>03</p></div>
+    <div class="cs-body">
+      <div class="hc-dec">
+        <span class="hc-k">Decision 01 · Principle 1</span>
+        <h3>Search as a conversation, with browsing kept</h3>
+        <div class="hc-two">
+          <figure><div class="hc-phone" style={blur}><img src={H("h-filters.webp")} width="692" height="1412" alt="Airbnb filters today" loading="lazy" /></div><figcaption class="hc-cap">Before · filters want your final answer up front</figcaption></figure>
+          <figure><div class="hc-phone" style={blur}><video src={H("voice.mp4")} width="692" height="1412" muted loop playsinline preload="metadata"></video></div><figcaption class="hc-cap">After · say it however you'd say it</figcaption></figure>
+        </div>
+        <dl class="hc-why">
+          <div><dt>Chose</dt><dd>Type it, say it, or drop in a photo. Homi asks back and narrows down.</dd></div>
+          <div><dt>Why</dt><dd>Most guests don't know exactly what they want at the start. A conversation lets them start vague.</dd></div>
+          <div><dt>Gave up</dt><dd>Speed for people who already know. That's why plain browsing is one tap away.</dd></div>
+        </dl>
+      </div>
+
+      <div class="hc-dec">
+        <span class="hc-k">Decision 02 · Principles 2 and 3</span>
+        <h3>Show what it heard before it ranks anything</h3>
+        <div class="hc-two hc-mid">
+          <div class="hc-phone" style={blur}><img src={H("h-voice.webp")} width="490" height="943" alt="Homi asks what kind of place feels right" loading="lazy" /></div>
+          <div>
+            <p class="hc-cap">What Homi heard</p>
+            <p class="hc-tags">4 guests · 2 bedrooms · Big kitchen · Cozy · Sunny · Grocery nearby</p>
+            <p class="cs-p hc-gap">Facts and feelings in one profile you can edit.</p>
+          </div>
+        </div>
+        <dl class="hc-why">
+          <div><dt>Chose</dt><dd>Play back facts and feelings as editable tags before showing results.</dd></div>
+          <div><dt>Why</dt><dd>It's where the guest catches a misreading. Without it, a wrong guess shows up only as bad results.</dd></div>
+          <div><dt>Gave up</dt><dd>One extra step before the first listing.</dd></div>
+        </dl>
+      </div>
+
+      <div class="hc-dec">
+        <span class="hc-k">Decision 03 · Principle 1</span>
+        <h3>Swipe to learn taste</h3>
+        <div class="hc-phone" style={blur}><video src={H("swipe.mp4")} width="692" height="1412" muted loop playsinline preload="metadata"></video></div>
+        <dl class="hc-why">
+          <div><dt>Chose</dt><dd>Left for no, right for maybe. Every swipe sharpens the profile. The full listing is still there to book.</dd></div>
+          <div><dt>Why</dt><dd>Early on people are still figuring out what they like. Reacting is easier than describing.</dd></div>
+          <div><dt>Gave up</dt><dd>Swiping can rush a decision. It's the first thing I'd test.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="hosts">
+    <div class="cs-label"><h2>For hosts</h2><p>04</p></div>
+    <div class="cs-body">
+      <div class="hc-dec">
+        <span class="hc-k">Decision 04 · Principle 3</span>
+        <h3>Scan the room, edit a draft</h3>
+        <p class="cs-p">Hosts point their phone camera at each room, and Homi detects rooms, furniture and amenities as they go. It then suggests a title, a description with more character and a price based on nearby places. Hosts pick one, tweak it or ignore it.</p>
+        <div class="hc-four">
+          <figure><img class="hc-bare" src={H("host-before-photos.webp")} width="480" height="760" alt="Airbnb today: add photos" loading="lazy" /><figcaption class="hc-cap">Airbnb today · add photos</figcaption></figure>
+          <figure><img class="hc-bare" src={H("host-before-title.webp")} width="480" height="760" alt="Airbnb today: blank title" loading="lazy" /><figcaption class="hc-cap">Airbnb today · blank title</figcaption></figure>
+          <figure><img class="hc-bare" src={H("host-scan.webp")} width="480" height="760" alt="Homi: capture your space" loading="lazy" /><figcaption class="hc-cap">Homi · scan the room</figcaption></figure>
+          <figure><img class="hc-bare" src={H("host-detect.webp")} width="480" height="760" alt="Homi: rooms and amenities detected" loading="lazy" /><figcaption class="hc-cap">Homi · amenities fill in</figcaption></figure>
+        </div>
+        <p class="cs-p">The prototype runs on the phone camera. Next, we want the same scan on AI glasses, so a host can walk the space hands-free and keep both hands for opening doors and moving things.</p>
+        <dl class="hc-why">
+          <div><dt>Chose</dt><dd>A draft from a short scan. The host decides what gets published.</dd></div>
+          <div><dt>Why</dt><dd>Editing is lighter than starting from nothing, and the host stays the author.</dd></div>
+          <div><dt>Gave up</dt><dd>Hosts have to check AI-written copy. Whether they trust it is an open question.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="building">
+    <div class="cs-label"><h2>Building it</h2><p>05</p></div>
+    <div class="cs-body">
+      <p class="cs-p">48 hours, design and build in parallel. Warm greys, a display serif and soft pastel tags make it feel more like a home magazine than a booking form.</p>
+      <img {...fx("bLUknyvaCCBIJH0xVpu5vFsuESs.png")} alt="48-hour timeline: research, design, develop" loading="lazy" />
+      <img class="hc-narrow" {...fx("j3rjqM7YqY7WBkGobuYV9yZTM.png")} alt="Homi screens" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="cs-sec" id="outcome">
+    <div class="cs-label"><h2>Outcome</h2><p>06</p></div>
+    <div class="cs-body">
+      <div class="hc-stats">
+        <div><b>Winner</b><span>Fetch.ai track, CalHacks 12.0</span></div>
+        <div><b>48h</b><span>from a blank brief to a working web app</span></div>
+        <div><b>4</b><span>people, one designer</span></div>
+      </div>
+      <div class="hc-dec">
+        <span class="hc-k">September 2026</span>
+        <h3>11 months later, Airbnb shipped AI Search</h3>
+        <div class="hc-two">
+          <div class="hc-phone" style={blur}><img src={H("h-airbnb-ai1.webp")} width="692" height="1412" alt="Airbnb: Try the new AI Search" loading="lazy" /></div>
+          <div class="hc-phone" style={blur}><img src={H("h-airbnb-ai2.webp")} width="692" height="1412" alt="Airbnb: Start your search, typed or spoken" loading="lazy" /></div>
+        </div>
+        <p class="cs-p">In September 2026, Airbnb launched AI Search: describe the trip in your own words, typed or spoken. It's the same bet we made at CalHacks. What Homi adds is the step after: it plays back what it heard so you can correct it, and it learns your taste from swipes.</p>
+      </div>
+      <h3 class="cs-h hc-top">What I'd test next, and how I'd know</h3>
+      <div class="hc-two hc-qs">
+        <p><b>Is it less work?</b>Time to a first saved place, conversation versus filters. Count how often people reset.</p>
+        <p><b>Does swiping help or rush?</b>Compare how often swiped picks get booked or abandoned.</p>
+        <p><b>Do hosts trust the draft?</b>Track how much of the AI text survives to publish, and how confident hosts feel.</p>
+        <p><b>What happens when it's wrong?</b>How many edits to the "what Homi heard" tags it takes to recover.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" id="reflection">
+    <div class="cs-label"><h2>Reflection</h2><p>07</p></div>
+    <div class="cs-body">
+      <p class="cs-p">Homi worked best when it didn't act too sure of itself. People didn't just want a list of places. They wanted to see why, and to change it. That is why the principles came first in this write-up: they decided almost everything else.</p>
+    </div>
+  </section>
+
+  <div class="cs-next"><a href={url("/tencent")}>Next Project</a></div>
+</article>

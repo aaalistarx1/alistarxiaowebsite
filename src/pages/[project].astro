@@ -8,8 +8,9 @@ import { url } from "../data/home.js";
 import CaseStudy from "../components/CaseStudy.astro";
 import { cases } from "../data/cases.js";
 import Tencent, { sections as tencentSections } from "../components/hero/Tencent.astro";
+import Homi, { sections as homiSections } from "../components/hero/Homi.astro";
 // Hero case studies written as their own components.
-const heroes = { tencent: { C: Tencent, sections: tencentSections } };
+const heroes = { tencent: { C: Tencent, sections: tencentSections }, homi: { C: Homi, sections: homiSections } };
 
 const htmls = import.meta.glob("../framer/*.html", { query: "?raw", import: "default", eager: true });
 const csss = import.meta.glob("../framer/*.css", { query: "?raw", import: "default", eager: true });
@@ -21,7 +22,7 @@ const meta = {
 };
 export function getStaticPaths() {
   const files = import.meta.glob("../framer/*.html");
-  const slugs = new Set([...Object.keys(files).map((f) => f.split("/").pop().replace(".html", "")), ...Object.keys(cases), "tencent"]);
+  const slugs = new Set([...Object.keys(files).map((f) => f.split("/").pop().replace(".html", "")), ...Object.keys(cases), "tencent", "homi"]);
   return [...slugs].map((project) => ({ params: { project } }));
 }
 const { project } = Astro.params;

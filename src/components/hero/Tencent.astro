@@ -3,6 +3,7 @@
 // (one-line result, at a glance, why, principles, decisions with trade-offs, outcome).
 import { url } from "../../data/home.js";
 import sizes from "../../data/framer-sizes.json";
+import "../../styles/hero.css";
 const I = (f) => url(`/framer/images/${f}`);
 const T = (f) => url(`/assets/tencent/${f}`);
 const V = (f) => url(`/framer/assets/${f}`);
@@ -13,7 +14,7 @@ export const sections = [
   ["experience", "The experience"], ["outcome", "Outcome"], ["more", "Also at Tencent"], ["reflection", "Reflection"],
 ];
 ---
-<article class="cs hc">
+<article class="hc">
   <header class="cs-top">
     <div class="cs-title"><h1>Tencent Video FM for Cars</h1></div>
     <p class="hc-line">A listening channel for in-car screens. I designed it from zero during my internship, and it shipped to 120K+ vehicles.</p>
@@ -163,90 +164,3 @@ export const sections = [
 
   <div class="cs-next"><a href={url("/pocketpal")}>Next Project</a></div>
 </article>
-
-<style>
-  .cs { max-width: 1200px; margin: 0 auto; padding-inline: var(--gutter); box-sizing: content-box; }
-  .cs-title { height: 480px; display: flex; align-items: flex-end; padding-bottom: 28px; box-sizing: border-box; }
-  .cs-title h1 { font-size: 90px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; max-width: 960px; }
-  .hc-line { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: var(--white); max-width: 760px; }
-  .hc-glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 56px 0 0; }
-  .hc-glance div { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 12px; }
-  .hc-glance dt { font-size: 13px; color: var(--white-50); margin-bottom: 8px; }
-  .hc-glance dd { margin: 0; font-size: 15px; line-height: 1.4; color: var(--white); }
-  .cs-hero { margin-top: 72px; border-radius: 10px; overflow: hidden; background: #181716; }
-  .cs-hero img { display: block; width: 100%; height: auto; }
-
-  .cs-sec { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 48px; margin-top: 140px; scroll-margin-top: 120px; }
-  .cs-label h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
-  .cs-label p { margin-top: 12px; font-size: 13px; font-weight: 500; text-transform: uppercase; color: var(--white-50); }
-  .cs-body { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-  .cs-p { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; color: var(--white-50); max-width: 608px; }
-  .cs-lead { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; color: var(--white); max-width: 640px; }
-  .cs-h { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--white); margin-top: 8px; }
-  .cs-h + .cs-p { margin-top: -12px; }
-  .hc-gap { margin-top: 12px !important; }
-  img, video { display: block; width: 100%; height: auto; border-radius: 4px; background: #181716; }
-  figure { margin: 0; }
-  figcaption { margin-top: 12px; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--white-50); }
-  figcaption span, .hc-cap { display: block; font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--white-50); margin-bottom: 6px; }
-  figcaption b { display: block; font-weight: 500; color: var(--white); margin-bottom: 4px; }
-  figcaption b .hc-x { display: inline; margin: 0; font-size: inherit; letter-spacing: 0; text-transform: none; color: var(--grey); }
-
-  .hc-princ { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .hc-princ div { background: #181716; border-radius: 4px; padding: 20px; }
-  .hc-princ i { font-style: normal; font-size: 13px; color: var(--white-50); }
-  .hc-princ b { display: block; font-weight: 500; font-size: 17px; margin: 8px 0 6px; color: var(--white); }
-  .hc-princ span { font-size: 15px; line-height: 1.4; color: var(--white-50); }
-
-  .hc-dec { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 24px; margin-top: 24px; display: flex; flex-direction: column; gap: 24px; }
-  .hc-k { font-size: 13px; color: var(--white-50); }
-  .hc-dec h3 { font-size: 32px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; margin-top: -14px; color: var(--white); }
-  .hc-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; }
-  .hc-why dt { font-size: 15px; color: var(--white); margin-bottom: 6px; }
-  .hc-why dd { margin: 0; font-size: 15px; line-height: 1.4; color: var(--white-50); }
-
-  .hc-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .hc-tight { gap: 12px; }
-  .hc-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .hc-stack { display: flex; flex-direction: column; gap: 12px; }
-  .hc-narrow { max-width: 66.667%; }
-  .hc-cards { display: grid; grid-template-columns: minmax(0, 1fr) 180px 180px; gap: 24px; align-items: end; }
-  .hc-cards > div { align-self: start; display: flex; flex-direction: column; gap: 24px; }
-  .hc-cards .cs-p { margin-top: -12px; }
-
-  .hc-blur { border-radius: 10px; padding: 6% 9%; background: #181716 center / cover no-repeat; }
-  .hc-blur video { border-radius: 6px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
-
-  .hc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .hc-stats b { display: block; font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: var(--white); }
-  .hc-stats span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.4; color: var(--white-50); }
-
-  .cs-next { padding: 180px 0 120px; text-align: center; }
-  .cs-next a { font-size: 90px; font-weight: 500; letter-spacing: -0.03em; line-height: 0.9; color: var(--white); transition: color 0.2s; white-space: nowrap; }
-  .cs-next a:hover { color: var(--white-50); }
-
-  @media (max-width: 1199.98px) {
-    .cs-title { height: 400px; }
-    .hc-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .cs-hero { margin-top: 56px; }
-    .cs-sec { grid-template-columns: minmax(0, 1fr); margin-top: 96px; }
-    .cs-label { margin-bottom: 24px; }
-  }
-  @media (max-width: 809.98px) {
-    .cs-title { height: 300px; }
-    .cs-title h1 { font-size: clamp(48px, 13vw, 90px); }
-    .hc-line { font-size: 20px; }
-    .hc-glance { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 40px; }
-    .cs-sec { margin-top: 72px; }
-    .hc-princ, .hc-why, .hc-stats, .hc-three { grid-template-columns: minmax(0, 1fr); }
-    .hc-two { grid-template-columns: minmax(0, 1fr); }
-    .hc-tight { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hc-narrow { max-width: 100%; }
-    .hc-dec h3 { font-size: 26px; }
-    .hc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hc-cards > div { grid-column: 1 / -1; }
-    .hc-stats b { font-size: 48px; }
-    .cs-next { padding: 120px 0 80px; }
-    .cs-next a { font-size: 50px; }
-  }
-</style>
