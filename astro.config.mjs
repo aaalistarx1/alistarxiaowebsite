@@ -1,8 +1,8 @@
 import { defineConfig } from "astro/config";
 
-// BASE_PATH is "/alistarxiaowebsite" while the site lives at aaalistarx1.github.io/alistarxiaowebsite.
-// Once qianxiao.space points at GitHub Pages, drop it from the workflow and the site serves from "/".
+// Served from the custom domain www.qianxiao.space (set in GitHub Pages settings).
+// BASE_PATH is only needed when serving from a sub-path such as username.github.io/repo.
 export default defineConfig({
-  site: process.env.SITE_URL || "https://aaalistarx1.github.io",
+  site: process.env.SITE_URL || "https://www.qianxiao.space",
   base: process.env.BASE_PATH || "/",
 });
