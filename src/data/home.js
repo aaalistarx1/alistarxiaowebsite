@@ -58,12 +58,12 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/alistar-xiao-99697522b",
 };
 
-// Product Design page (/product-design), in Framer's order.
+// Product Design page (/product-design), same order as the homepage.
 const byTitle = (t) => work.items.find((i) => i.title === t);
 export const productDesign = {
   title: "Product Design",
   line: "From research to shipped screens, at internships and hackathons.",
-  items: ["Tencent Video", "AR Sephora Shopping", "Story Bricks", "Homi", "Moomoo", "PocketPal"].map(byTitle),
+  items: ["Homi", "Tencent Video", "Moomoo", "AR Sephora Shopping", "Story Bricks", "PocketPal"].map(byTitle),
 };
 
 // Playground page (/playground), in Framer's order.
