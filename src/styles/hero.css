@@ -136,3 +136,4 @@
   .hc .hc-menu { max-width: 70%; }
   .hc .hc-tbl td:first-child { width: 30%; }
 }
+.hc .hc-phone img.hc-round { border-radius: 16% / 7.8%; }
