@@ -89,7 +89,8 @@
 .hc .hc-quote small { display: block; font-size: 12px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--white-50); margin-bottom: 10px; }
 .hc .hc-phone { display: flex; justify-content: center; align-items: center; padding: 7% 0; border-radius: 10px; background: #181716 center / cover no-repeat; }
 .hc .hc-phone img, .hc .hc-phone video { width: auto; max-width: 62%; max-height: 520px; background: none; border-radius: 0; }
-.hc .hc-phone video { border-radius: 16% / 7.8%; height: auto; aspect-ratio: 692 / 1412; width: min(62%, calc(520px * 692 / 1412)); object-fit: contain; }
+.hc .hc-vid { position: relative; width: min(62%, calc(520px * 692 / 1412)); aspect-ratio: 692 / 1412; border-radius: 16% / 7.8%; overflow: hidden; -webkit-mask-image: -webkit-radial-gradient(white, black); }
+.hc .hc-vid video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; border-radius: 0; }
 .hc .hc-mid { align-items: center; }
 .hc .hc-tags { font-size: 16px; line-height: 1.5; color: var(--white); margin-top: 12px; }
 .hc .hc-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
