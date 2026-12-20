@@ -7,7 +7,7 @@ const IMG_W = 245, IMG_H = 170, GAP = 90, VISIBLE_FOR = 0.9, SIZE = 16, STRENGTH
 
 const n1 = (x) => Math.sin(x * 1.7) + Math.sin(x * 2.9 + 1.3) * 0.6 + Math.sin(x * 0.7 + 2.1) * 0.8;
 
-function buildLight(light) {
+export function buildLight(light) {
   const d = SIZE;
   const layer = (w, extra = "") => `<div style="position:absolute;left:50%;top:50%;width:${w}px;height:${w}px;transform:translate(-50%,-50%);border-radius:50%;background-image:${GLOW};${extra}"></div>`;
   light.innerHTML =
