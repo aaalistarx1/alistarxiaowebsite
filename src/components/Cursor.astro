@@ -1,7 +1,7 @@
 ---
 // Site-wide glowing cursor: the same light as the homepage hero, for mouse users.
 ---
-<div class="gc" aria-hidden="true"><div class="gc-light" id="gcLight"></div></div>
+<div class="sitecur" aria-hidden="true"><div class="sitecur-light" id="gcLight"></div></div>
 
 <script>
   import { buildLight } from "../scripts/glow.js";
@@ -11,7 +11,7 @@
   if (light && fine.matches && !reduce.matches) {
     buildLight(light);
     const root = document.documentElement;
-    root.classList.add("gc-on");
+    root.classList.add("sitecur-on");
     const S = { x: -999, y: -999, vx: 0, vy: 0, tx: 0, ty: 0, show: false };
     let raf = 0;
     const tick = () => {
@@ -30,7 +30,7 @@
       S.tx = e.clientX; S.ty = e.clientY;
       if (S.x < -900) { S.x = S.tx; S.y = S.ty; }
       S.show = !inHero;
-      root.classList.toggle("gc-hero", inHero);
+      root.classList.toggle("sitecur-hero", inHero);
       if (!raf) raf = requestAnimationFrame(tick);
     }, { passive: true });
     document.addEventListener("pointerleave", () => { S.show = false; light.style.opacity = "0"; });
@@ -38,11 +38,11 @@
 </script>
 
 <style is:global>
-  .gc { position: fixed; inset: 0; pointer-events: none; z-index: 2147483000; overflow: hidden; }
-  .gc-light { position: absolute; left: 0; top: 0; width: 0; height: 0; mix-blend-mode: screen; opacity: 0; transition: opacity 0.3s; }
-  html.gc-on:not(.gc-hero), html.gc-on:not(.gc-hero) * { cursor: none !important; }
-  html.gc-on:not(.gc-hero) :is(a, button, input, textarea, select, label, [role="button"]),
-  html.gc-on:not(.gc-hero) :is(a, button, [role="button"]) * { cursor: pointer !important; }
-  html.gc-on:not(.gc-hero) :is(input, textarea) { cursor: text !important; }
-  html.gc-on:not(.gc-hero) .fr-ph { cursor: zoom-in !important; }
+  .sitecur { position: fixed; inset: 0; pointer-events: none; z-index: 2147483000; overflow: hidden; }
+  .sitecur-light { position: absolute; left: 0; top: 0; width: 0; height: 0; mix-blend-mode: screen; opacity: 0; transition: opacity 0.3s; }
+  html.sitecur-on:not(.sitecur-hero), html.sitecur-on:not(.sitecur-hero) * { cursor: none !important; }
+  html.sitecur-on:not(.sitecur-hero) :is(a, button, input, textarea, select, label, [role="button"]),
+  html.sitecur-on:not(.sitecur-hero) :is(a, button, [role="button"]) * { cursor: pointer !important; }
+  html.sitecur-on:not(.sitecur-hero) :is(input, textarea) { cursor: text !important; }
+  html.sitecur-on:not(.sitecur-hero) .fr-ph { cursor: zoom-in !important; }
 </style>
