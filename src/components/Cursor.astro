@@ -12,15 +12,16 @@
     buildLight(light);
     const root = document.documentElement;
     root.classList.add("sitecur-on");
-    const S = { x: -999, y: -999, vx: 0, vy: 0, tx: 0, ty: 0, show: false };
+    const S = { x: -999, y: -999, vx: 0, vy: 0, tx: 0, ty: 0, show: false, s: 1, ts: 1 };
     let raf = 0;
     const tick = () => {
       S.vx = (S.vx + (S.tx - S.x) * 0.45) * 0.45;
       S.vy = (S.vy + (S.ty - S.y) * 0.45) * 0.45;
       S.x += S.vx; S.y += S.vy;
-      light.style.transform = `translate(${S.x}px, ${S.y}px)`;
+      S.s += (S.ts - S.s) * 0.25;
+      light.style.transform = `translate(${S.x}px, ${S.y}px) scale(${S.s})`;
       light.style.opacity = S.show ? "1" : "0";
-      raf = Math.hypot(S.vx, S.vy) > 0.05 || Math.hypot(S.tx - S.x, S.ty - S.y) > 0.5 ? requestAnimationFrame(tick) : 0;
+      raf = Math.hypot(S.vx, S.vy) > 0.05 || Math.hypot(S.tx - S.x, S.ty - S.y) > 0.5 || Math.abs(S.ts - S.s) > 0.01 ? requestAnimationFrame(tick) : 0;
     };
     addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
@@ -30,6 +31,8 @@
       S.tx = e.clientX; S.ty = e.clientY;
       if (S.x < -900) { S.x = S.tx; S.y = S.ty; }
       S.show = !inHero;
+      // Over anything clickable the light grows instead of showing the hand cursor.
+      S.ts = t && t.closest && t.closest("a, button, [role=button], label, select, .fr-ph") ? 1.8 : 1;
       root.classList.toggle("sitecur-hero", inHero);
       if (!raf) raf = requestAnimationFrame(tick);
     }, { passive: true });
@@ -40,9 +43,6 @@
 <style is:global>
   .sitecur { position: fixed; inset: 0; pointer-events: none; z-index: 2147483000; overflow: hidden; }
   .sitecur-light { position: absolute; left: 0; top: 0; width: 0; height: 0; mix-blend-mode: screen; opacity: 0; transition: opacity 0.3s; }
-  html.sitecur-on:not(.sitecur-hero), html.sitecur-on:not(.sitecur-hero) * { cursor: none !important; }
-  html.sitecur-on:not(.sitecur-hero) :is(a, button, input, textarea, select, label, [role="button"]),
-  html.sitecur-on:not(.sitecur-hero) :is(a, button, [role="button"]) * { cursor: pointer !important; }
-  html.sitecur-on:not(.sitecur-hero) :is(input, textarea) { cursor: text !important; }
-  html.sitecur-on:not(.sitecur-hero) .fr-ph { cursor: zoom-in !important; }
+  html.sitecur-on, html.sitecur-on * { cursor: none !important; }
+  html.sitecur-on :is(input[type="text"], input[type="email"], input[type="search"], textarea) { cursor: text !important; }
 </style>

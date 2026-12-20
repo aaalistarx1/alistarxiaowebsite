@@ -120,7 +120,8 @@ export function initGlow({ hero, photos: el, light, images, startAt }) {
       }
       const want = S.mode === "user" && S.hide ? "none" : "";
       if (document.body.style.cursor !== want) document.body.style.cursor = want;
-      light.style.transform = `translate(${S.x}px, ${S.y}px)`;
+      S.sc = (S.sc || 1) + (((S.mode === "user" && !S.hide) ? 1.8 : 1) - (S.sc || 1)) * 0.25;
+      light.style.transform = `translate(${S.x}px, ${S.y}px) scale(${S.sc})`;
       light.style.opacity = S.on && S.x > -900 ? String(STRENGTH) : "0";
       raf = requestAnimationFrame(tick);
     };
